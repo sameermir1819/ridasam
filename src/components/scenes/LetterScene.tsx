@@ -86,8 +86,9 @@ export function LetterScene({ onNext }: LetterSceneProps) {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="mt-4 flex w-full max-w-xl flex-col items-center"
           >
-            <div className="max-h-[50dvh] w-full overflow-y-auto rounded-2xl border border-amber-200/35 bg-gradient-to-b from-[#fff7f0]/95 to-[#fce9f3]/95 p-5 text-left text-[#2d1636] shadow-[0_25px_75px_rgba(0,0,0,0.55)] sm:p-8">
-              <p className="font-fairytale whitespace-pre-line text-base leading-relaxed sm:text-lg md:text-xl">
+            <div className="relative max-h-[50dvh] w-full overflow-y-auto rounded-2xl border border-amber-300/60 bg-gradient-to-b from-[#fff9f3] to-[#fcebf4] p-6 text-left text-[#2d1636] shadow-[0_25px_75px_rgba(0,0,0,0.55),0_0_45px_rgba(246,168,215,0.2)] sm:p-8">
+              <div className="pointer-events-none absolute inset-2 rounded-xl border border-amber-400/25" />
+              <p className="font-fairytale relative z-10 whitespace-pre-line text-base leading-relaxed sm:text-lg md:text-xl">
                 {fullText.slice(0, typedCount)}
                 {!finishedTyping && (
                   <span className="ml-0.5 inline-block h-5 w-0.5 animate-pulse bg-pink-500 align-middle" />

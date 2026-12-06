@@ -188,7 +188,9 @@ export function GardenScene({ onNext }: GardenSceneProps) {
       {/* Scene Header */}
       <div className="relative z-10 mx-auto max-w-xl text-center">
         <span className="mb-1.5 inline-block rounded-full border border-purple-200/20 bg-[#150f30]/75 px-3 py-1 text-[10px] tracking-[0.16em] text-amber-200/90 uppercase">
-          Wonders Found: {discoveredKeys.length} / 12
+          {discoveredKeys.length >= 12
+            ? "All 12 Wonders Discovered ♥"
+            : `Wonders Found: ${discoveredKeys.length} / 12`}
         </span>
         <h2 className="font-fairytale text-2xl font-medium text-pink-100 sm:text-3xl md:text-4xl">
           {FAIRYTALE_CONFIG.garden.title}

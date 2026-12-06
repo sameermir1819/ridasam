@@ -7,6 +7,7 @@ import { SCENES, type SceneId } from "@/config/fairytale";
 import { fairytaleAudio } from "@/lib/audio";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { LoadingCurtain } from "@/components/LoadingCurtain";
+import { StardustTrail } from "@/components/StardustTrail";
 import { WelcomeScene } from "@/components/scenes/WelcomeScene";
 import { GardenScene } from "@/components/scenes/GardenScene";
 import { GiftScene } from "@/components/scenes/GiftScene";
@@ -37,19 +38,30 @@ export function FairytaleExperience() {
     setScene("welcome");
   };
 
+  const currentMeta = SCENES.find((s) => s.id === scene);
+
   return (
     <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#070615]">
       <LoadingCurtain visible={loading} />
       <AmbientBackdrop dimmed={scene === "finale"} />
+      <StardustTrail />
 
-      {/* Minimal Floating Sound Control (Never Autoplays) */}
-      <div className="fixed right-4 top-4 z-40 flex items-center gap-2 md:right-6 md:top-6">
+      {/* Top Storybook Header: Chapter Indicator + Sound Control */}
+      <div className="fixed inset-x-4 top-3 z-40 flex items-center justify-between md:inset-x-6 md:top-5">
+        {scene !== "welcome" && currentMeta ? (
+          <div className="rounded-full border border-purple-200/20 bg-[#120d29]/75 px-3.5 py-1.5 text-[10px] font-medium tracking-[0.16em] text-amber-200/90 uppercase backdrop-blur-md">
+            {currentMeta.subtitle}
+          </div>
+        ) : (
+          <div />
+        )}
+
         <button
           type="button"
           onClick={handleToggleSound}
           aria-label={soundOn ? "Mute background melody" : "Play background melody"}
           aria-pressed={soundOn}
-          className="inline-flex items-center gap-2 rounded-full border border-purple-200/25 bg-[#120d29]/70 px-3.5 py-2 text-xs text-purple-100 backdrop-blur-md transition-all hover:border-amber-200/60"
+          className="inline-flex items-center gap-2 rounded-full border border-purple-200/25 bg-[#120d29]/75 px-3.5 py-2 text-xs text-purple-100 backdrop-blur-md transition-all hover:border-amber-200/60"
         >
           {soundOn ? (
             <Volume2 className="h-3.5 w-3.5 text-amber-200" />

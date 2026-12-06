@@ -42,6 +42,33 @@ export function TreeScene({ onNext }: TreeSceneProps) {
 
   return (
     <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-hidden px-4 pb-20 pt-14 sm:px-6 md:px-10 md:pt-16">
+      {/* Drifting Cherry Blossom Petals */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <span
+            key={i}
+            className="animate-petal absolute top-0 h-2.5 w-2 rounded-full bg-gradient-to-br from-pink-200/75 to-purple-300/40"
+            style={{
+              left: `${12 + i * 11}%`,
+              animationDuration: `${8 + (i % 3) * 2.5}s`,
+              animationDelay: `${i * 0.7}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Moonlit Ground Horizon */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute bottom-0 left-0 h-24 w-full opacity-80 sm:h-28"
+      >
+        <path
+          d="M0 100 Q 420 55 720 92 T 1440 85 L 1440 160 L 0 160 Z"
+          fill="#100926"
+        />
+      </svg>
       {/* Title */}
       <div className="relative z-10 text-center">
         <span className="mb-1.5 inline-block rounded-full border border-purple-200/20 bg-[#150f30]/75 px-3 py-1 text-[10px] tracking-[0.16em] text-amber-200/90 uppercase">
