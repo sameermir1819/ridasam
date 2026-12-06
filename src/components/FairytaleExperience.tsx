@@ -21,7 +21,7 @@ export function FairytaleExperience() {
   const [soundOn, setSoundOn] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 900);
+    const timer = window.setTimeout(() => setLoading(false), 220);
     return () => {
       window.clearTimeout(timer);
       fairytaleAudio.stop();
@@ -68,7 +68,7 @@ export function FairytaleExperience() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: "easeInOut" }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
             className="h-full w-full"
           >
             {scene === "welcome" && (

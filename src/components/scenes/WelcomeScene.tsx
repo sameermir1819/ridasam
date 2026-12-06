@@ -38,10 +38,10 @@ export function WelcomeScene({ onEnter }: WelcomeSceneProps) {
 
     if (portalRef.current) {
       gsap.to(portalRef.current, {
-        scale: 1.25,
+        scale: 1.12,
         opacity: 0,
-        duration: 1.05,
-        ease: "power3.inOut",
+        duration: 0.45,
+        ease: "power2.out",
         onComplete: onEnter,
       });
     } else {
@@ -128,27 +128,27 @@ export function WelcomeScene({ onEnter }: WelcomeSceneProps) {
       {/* Main Content */}
       <div className="relative z-10 max-w-2xl">
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.5, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="font-fairytale mx-auto mb-6 max-w-xl text-xl italic leading-relaxed text-purple-100/90 md:text-2xl"
         >
           &ldquo;{FAIRYTALE_CONFIG.welcomeWhisper}&rdquo;
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, scale: 0.9, letterSpacing: "0.28em" }}
+          initial={{ opacity: 0, scale: 0.94, letterSpacing: "0.24em" }}
           animate={{ opacity: 1, scale: 1, letterSpacing: "0.18em" }}
-          transition={{ duration: 1.6, delay: 1.2, ease: "easeOut" }}
+          transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}
           className="font-royal mb-10 bg-gradient-to-b from-[#fff8eb] via-[#f8bfe3] to-[#c7a6ff] bg-clip-text text-6xl font-semibold text-transparent drop-shadow-[0_0_32px_rgba(246,168,215,0.45)] sm:text-7xl md:text-8xl"
         >
           {FAIRYTALE_CONFIG.recipientName}
         </motion.h1>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 2.0 }}
+          transition={{ duration: 0.5, delay: 0.65 }}
         >
           <button
             type="button"

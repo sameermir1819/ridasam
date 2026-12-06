@@ -70,7 +70,7 @@ export function FinaleScene({ onReplay }: FinaleSceneProps) {
     };
 
     const targets = sampleNameTargets(w, h);
-    const total = Math.max(1200, Math.min(1800, targets.length * 2));
+    const total = Math.max(700, Math.min(950, targets.length));
     const palette = ["#FFE9B8", "#F6A8D7", "#C7A6FF", "#FFF6FF"];
 
     const particles: FinaleParticle[] = Array.from({ length: total }, (_, i) => {
@@ -79,37 +79,49 @@ export function FinaleScene({ onReplay }: FinaleSceneProps) {
           ? targets[i % targets.length]
           : { x: w / 2, y: h * 0.34 };
       const angle = Math.random() * Math.PI * 2;
-      const dist = Math.max(w, h) * (0.45 + Math.random() * 0.35);
+      const dist = Math.max(w, h) * (0.35 + Math.random() * 0.3);
       return {
         x: prefersReduced ? t.x : w / 2 + Math.cos(angle) * dist,
         y: prefersReduced ? t.y : h / 2 + Math.sin(angle) * dist,
-        tx: t.x + (Math.random() - 0.5) * 2,
-        ty: t.y + (Math.random() - 0.5) * 2,
-        r: Math.random() * 1.6 + 0.8,
+        tx: t.x + (Math.random() - 0.5) * 1.5,
+        ty: t.y + (Math.random() - 0.5) * 1.5,
+        r: Math.random() * 1.8 + 1.4,
         color: palette[i % palette.length],
       };
     });
 
-    const timer = window.setTimeout(() => setFormed(true), prefersReduced ? 100 : 1400);
+    const timer = window.setTimeout(() => setFormed(true), prefersReduced ? 80 : 850);
 
     const handleResize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
     };
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
 
     let rafId = 0;
+    let settledFrames = 0;
     const render = () => {
       ctx.clearRect(0, 0, w, h);
-      for (const p of particles) {
-        p.x += (p.tx - p.x) * 0.055;
-        p.y += (p.ty - p.y) * 0.055;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      let maxDelta = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const dx = p.tx - p.x;
+        const dy = p.ty - p.y;
+        p.x += dx * 0.095;
+        p.y += dy * 0.095;
+        const abs = Math.abs(dx) + Math.abs(dy);
+        if (abs > maxDelta) maxDelta = abs;
         ctx.fillStyle = p.color;
-        ctx.fill();
+        ctx.fillRect(p.x, p.y, p.r, p.r);
       }
-      rafId = window.requestAnimationFrame(render);
+      if (maxDelta < 0.4) {
+        settledFrames += 1;
+      } else {
+        settledFrames = 0;
+      }
+      if (settledFrames < 12) {
+        rafId = window.requestAnimationFrame(render);
+      }
     };
     rafId = window.requestAnimationFrame(render);
 

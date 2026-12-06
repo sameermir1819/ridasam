@@ -21,7 +21,7 @@ interface FireflyParticle {
   vx: number;
   vy: number;
   phase: number;
-  r: number;
+  size: number;
 }
 
 export function AmbientBackdrop({ dimmed = false }: AmbientBackdropProps) {
@@ -31,7 +31,7 @@ export function AmbientBackdrop({ dimmed = false }: AmbientBackdropProps) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia(
@@ -41,27 +41,41 @@ export function AmbientBackdrop({ dimmed = false }: AmbientBackdropProps) {
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);
 
-    const starCount = Math.min(110, Math.floor((w * h) / 14000));
+    // Pre-render firefly glow sprite once instead of creating 22 gradients per frame
+    const sprite = document.createElement("canvas");
+    sprite.width = 32;
+    sprite.height = 32;
+    const sctx = sprite.getContext("2d");
+    if (sctx) {
+      const grad = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grad.addColorStop(0, "rgba(255, 233, 184, 1)");
+      grad.addColorStop(0.4, "rgba(246, 168, 215, 0.45)");
+      grad.addColorStop(1, "rgba(199, 166, 255, 0)");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 32, 32);
+    }
+
+    const starCount = Math.min(75, Math.floor((w * h) / 18000));
     const hues = ["255, 244, 224", "244, 182, 231", "199, 166, 255"];
     const stars: StarParticle[] = Array.from({ length: starCount }, (_, i) => ({
       x: Math.random() * w,
-      y: Math.random() * h * 0.8,
-      r: Math.random() * 1.5 + 0.4,
+      y: Math.random() * h * 0.82,
+      r: Math.random() * 1.4 + 0.5,
       alpha: Math.random(),
-      speed: (Math.random() * 0.012 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+      speed: (Math.random() * 0.014 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
       hue: hues[i % hues.length],
     }));
 
-    const fireflyCount = prefersReduced ? 8 : 22;
+    const fireflyCount = prefersReduced ? 6 : 14;
     const fireflies: FireflyParticle[] = Array.from(
       { length: fireflyCount },
       () => ({
         x: Math.random() * w,
-        y: h * 0.35 + Math.random() * (h * 0.6),
+        y: h * 0.3 + Math.random() * (h * 0.62),
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.25,
         phase: Math.random() * Math.PI * 2,
-        r: Math.random() * 2.2 + 1.4,
+        size: 16 + Math.random() * 14,
       })
     );
 
@@ -71,12 +85,12 @@ export function AmbientBackdrop({ dimmed = false }: AmbientBackdropProps) {
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      pointerRef.current.x = (e.clientX / w - 0.5) * 18;
-      pointerRef.current.y = (e.clientY / h - 0.5) * 12;
+      pointerRef.current.x = (e.clientX / w - 0.5) * 14;
+      pointerRef.current.y = (e.clientY / h - 0.5) * 10;
     };
 
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
     let rafId = 0;
     const render = (time: number) => {
@@ -84,43 +98,36 @@ export function AmbientBackdrop({ dimmed = false }: AmbientBackdropProps) {
       const px = prefersReduced ? 0 : pointerRef.current.x;
       const py = prefersReduced ? 0 : pointerRef.current.y;
 
-      for (const s of stars) {
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
         if (!prefersReduced) {
           s.alpha += s.speed;
           if (s.alpha >= 1 || s.alpha <= 0.15) s.speed *= -1;
         }
-        ctx.beginPath();
-        ctx.arc(s.x + px * 0.35, s.y + py * 0.35, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${s.hue}, ${Math.max(0.15, Math.min(1, s.alpha)).toFixed(2)})`;
-        ctx.fill();
+        ctx.fillRect(s.x + px * 0.3, s.y + py * 0.3, s.r * 1.6, s.r * 1.6);
       }
 
-      for (const f of fireflies) {
+      for (let i = 0; i < fireflies.length; i++) {
+        const f = fireflies[i];
         if (!prefersReduced) {
-          f.x += f.vx + Math.sin(time * 0.001 + f.phase) * 0.18;
-          f.y += f.vy + Math.cos(time * 0.0012 + f.phase) * 0.14;
+          f.x += f.vx + Math.sin(time * 0.001 + f.phase) * 0.16;
+          f.y += f.vy + Math.cos(time * 0.0012 + f.phase) * 0.12;
           if (f.x < -20) f.x = w + 20;
           if (f.x > w + 20) f.x = -20;
           if (f.y < h * 0.2) f.y = h * 0.9;
           if (f.y > h + 20) f.y = h * 0.3;
         }
-        const glow = 0.45 + 0.55 * Math.sin(time * 0.003 + f.phase);
-        const grad = ctx.createRadialGradient(
-          f.x + px * 0.7,
-          f.y + py * 0.7,
-          0,
-          f.x + px * 0.7,
-          f.y + py * 0.7,
-          f.r * 5
+        ctx.globalAlpha = 0.45 + 0.5 * Math.sin(time * 0.003 + f.phase);
+        ctx.drawImage(
+          sprite,
+          f.x + px * 0.6 - f.size / 2,
+          f.y + py * 0.6 - f.size / 2,
+          f.size,
+          f.size
         );
-        grad.addColorStop(0, `rgba(255, 233, 184, ${glow.toFixed(2)})`);
-        grad.addColorStop(0.5, `rgba(246, 168, 215, ${(glow * 0.4).toFixed(2)})`);
-        grad.addColorStop(1, "rgba(199, 166, 255, 0)");
-        ctx.beginPath();
-        ctx.arc(f.x + px * 0.7, f.y + py * 0.7, f.r * 5, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
       }
+      ctx.globalAlpha = 1;
 
       rafId = window.requestAnimationFrame(render);
     };
@@ -136,26 +143,18 @@ export function AmbientBackdrop({ dimmed = false }: AmbientBackdropProps) {
 
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-1000 ${
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 ${
         dimmed ? "opacity-30" : "opacity-100"
       }`}
       aria-hidden="true"
     >
-      {/* Layered Dreamy Midnight-Lavender-Pink Atmosphere */}
+      {/* Pre-baked layered gradients (zero expensive blur-3xl repaints) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 22%, rgba(92, 54, 152, 0.42) 0%, rgba(26, 17, 56, 0.85) 48%, #070615 100%)",
+            "radial-gradient(circle at 20% 25%, rgba(246, 168, 215, 0.14) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(155, 118, 255, 0.16) 0%, transparent 45%), radial-gradient(circle at 50% 22%, rgba(92, 54, 152, 0.42) 0%, rgba(26, 17, 56, 0.85) 48%, #070615 100%)",
         }}
-      />
-      <div
-        className="absolute -left-24 top-1/4 h-96 w-96 rounded-full blur-3xl"
-        style={{ background: "rgba(246, 168, 215, 0.14)" }}
-      />
-      <div
-        className="absolute -right-24 bottom-1/4 h-96 w-96 rounded-full blur-3xl"
-        style={{ background: "rgba(155, 118, 255, 0.16)" }}
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
