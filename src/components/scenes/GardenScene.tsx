@@ -136,6 +136,23 @@ export function GardenScene({ onNext }: GardenSceneProps) {
 
   return (
     <section className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-hidden px-4 pb-20 pt-14 sm:px-6 md:px-10 md:pt-16">
+      {/* Enchanted Rolling Garden Horizon */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 200"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute bottom-0 left-0 h-28 w-full opacity-85 sm:h-36"
+      >
+        <path
+          d="M0 120 Q 360 60 720 115 T 1440 95 L 1440 200 L 0 200 Z"
+          fill="#120b2c"
+        />
+        <path
+          d="M0 160 Q 480 110 960 155 T 1440 135 L 1440 200 L 0 200 Z"
+          fill="#0a071a"
+        />
+      </svg>
+
       {/* Falling Petals */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {Array.from({ length: 10 }).map((_, i) => (

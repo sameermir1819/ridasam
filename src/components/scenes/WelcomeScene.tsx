@@ -13,16 +13,16 @@ interface WelcomeSceneProps {
 
 export function WelcomeScene({ onEnter }: WelcomeSceneProps) {
   const portalRef = useRef<HTMLDivElement | null>(null);
-  const auraRef = useRef<HTMLDivElement | null>(null);
+  const haloRef = useRef<HTMLDivElement | null>(null);
   const [entering, setEntering] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      if (auraRef.current) {
-        gsap.to(auraRef.current, {
-          scale: 1.08,
-          opacity: 0.9,
-          duration: 2.8,
+      if (haloRef.current) {
+        gsap.to(haloRef.current, {
+          scale: 1.07,
+          opacity: 0.85,
+          duration: 3.2,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
@@ -53,9 +53,9 @@ export function WelcomeScene({ onEnter }: WelcomeSceneProps) {
   return (
     <section
       ref={portalRef}
-      className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden px-5 py-16 text-center"
+      className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden px-6 py-16 text-center"
     >
-      {/* Glowing Crescent Moon (Top-Left, clear of top-right Sound button) */}
+      {/* Glowing Crescent Moon */}
       <motion.div
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -94,71 +94,105 @@ export function WelcomeScene({ onEnter }: WelcomeSceneProps) {
         </div>
       </motion.div>
 
-      {/* Ornate Fairytale Archway Framing the Centerpiece */}
-      <div className="relative z-10 flex w-full max-w-lg flex-col items-center rounded-t-[200px] rounded-b-3xl border border-amber-200/25 bg-gradient-to-b from-[#1e1342]/65 via-[#130b2b]/55 to-[#0b071c]/70 px-6 pb-10 pt-12 shadow-[0_0_70px_rgba(199,166,255,0.16)] sm:px-10 sm:pb-12 sm:pt-16">
+      {/* Atmospheric Enchanted Moon-Gate SVG Halo (Unboxed) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
         <div
-          ref={auraRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 top-8 h-48 rounded-full bg-gradient-to-b from-pink-300/20 via-purple-400/10 to-transparent blur-2xl"
+          ref={haloRef}
+          className="h-72 w-72 rounded-full bg-gradient-to-b from-pink-300/18 via-purple-400/14 to-transparent blur-3xl sm:h-96 sm:w-96"
         />
-
-        {/* Top Crown Star */}
         <svg
-          aria-hidden="true"
-          width="28"
-          height="28"
-          viewBox="0 0 28 28"
+          viewBox="0 0 420 420"
           fill="none"
-          className="mb-4 opacity-90"
+          className="absolute h-[330px] w-[330px] opacity-45 sm:h-[440px] sm:w-[440px]"
         >
-          <path
-            d="M14 2L16.8 10.2L25 13L16.8 15.8L14 24L11.2 15.8L3 13L11.2 10.2L14 2Z"
-            fill="#FFE9B8"
+          <circle
+            cx="210"
+            cy="210"
+            r="176"
+            stroke="url(#gateOuter)"
+            strokeWidth="1.2"
+            strokeDasharray="4 8"
           />
+          <circle
+            cx="210"
+            cy="210"
+            r="152"
+            stroke="url(#gateInner)"
+            strokeWidth="1"
+          />
+          <defs>
+            <linearGradient id="gateOuter" x1="210" y1="34" x2="210" y2="386" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FFE9B8" stopOpacity="0.9" />
+              <stop offset="0.5" stopColor="#F6A8D7" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#C7A6FF" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="gateInner" x1="210" y1="58" x2="210" y2="362" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#F6A8D7" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#8F6FE8" stopOpacity="0.08" />
+            </linearGradient>
+          </defs>
         </svg>
+      </div>
 
-        {/* Dedication Badge */}
+      {/* Misty Horizon Silhouette */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 220"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute bottom-0 left-0 h-28 w-full opacity-75 sm:h-36"
+      >
+        <path
+          d="M0 150 Q 320 75 680 135 T 1440 110 L 1440 220 L 0 220 Z"
+          fill="#100a26"
+        />
+        <path
+          d="M0 185 Q 420 120 860 170 T 1440 150 L 1440 220 L 0 220 Z"
+          fill="#090617"
+        />
+      </svg>
+
+      {/* Main Content */}
+      <div className="relative z-10 flex max-w-xl flex-col items-center">
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-pink-200/30 bg-[#1a113b]/80 px-4 py-1.5 text-[10px] font-medium tracking-[0.18em] text-amber-200/95 uppercase sm:text-[11px]"
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-[#181038]/65 px-4 py-1.5 text-[10px] font-medium tracking-[0.2em] text-amber-200/90 uppercase sm:text-[11px]"
         >
           {FAIRYTALE_CONFIG.dedicationBadge}
         </motion.div>
 
-        {/* Fairytale Whisper */}
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="font-fairytale relative z-10 mx-auto mb-5 max-w-md text-lg italic leading-relaxed text-purple-100/95 sm:text-xl md:text-2xl"
+          className="font-fairytale mx-auto mb-5 max-w-md text-lg italic leading-relaxed text-purple-100/95 sm:text-xl md:text-2xl"
         >
           &ldquo;{FAIRYTALE_CONFIG.welcomeWhisper}&rdquo;
         </motion.p>
 
-        {/* Luminous RIDA Title */}
         <motion.h1
-          initial={{ opacity: 0, scale: 0.94, letterSpacing: "0.24em" }}
-          animate={{ opacity: 1, scale: 1, letterSpacing: "0.18em" }}
-          transition={{ duration: 0.65, delay: 0.25, ease: "easeOut" }}
-          className="font-royal relative z-10 mb-8 bg-gradient-to-b from-[#fff8eb] via-[#f8bfe3] to-[#c7a6ff] bg-clip-text text-5xl font-semibold text-transparent drop-shadow-[0_0_28px_rgba(246,168,215,0.45)] sm:text-7xl"
+          initial={{ opacity: 0, scale: 0.94, letterSpacing: "0.26em" }}
+          animate={{ opacity: 1, scale: 1, letterSpacing: "0.2em" }}
+          transition={{ duration: 0.65, delay: 0.22, ease: "easeOut" }}
+          className="font-royal mb-9 bg-gradient-to-b from-[#fffaf0] via-[#f8bfe3] to-[#c7a6ff] bg-clip-text text-6xl font-semibold text-transparent drop-shadow-[0_0_36px_rgba(246,168,215,0.5)] sm:text-7xl md:text-8xl"
         >
           {FAIRYTALE_CONFIG.recipientName}
         </motion.h1>
 
-        {/* Enter Button */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.45 }}
-          className="relative z-10"
+          transition={{ duration: 0.45, delay: 0.4 }}
         >
           <button
             type="button"
             onClick={handleEnter}
             disabled={entering}
-            className="group inline-flex min-h-[48px] items-center gap-3 rounded-full border border-amber-200/55 bg-gradient-to-r from-purple-900/75 via-pink-900/65 to-indigo-900/75 px-8 py-3.5 text-xs font-medium tracking-[0.2em] text-amber-50 uppercase shadow-[0_0_35px_rgba(246,168,215,0.3)] transition-all duration-300 active:scale-95 hover:scale-105 hover:border-amber-200/85 hover:shadow-[0_0_50px_rgba(255,233,184,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 sm:text-sm"
+            className="group inline-flex min-h-[50px] items-center gap-3 rounded-full border border-amber-200/55 bg-gradient-to-r from-[#401d6e]/80 via-[#69225e]/75 to-[#2b1d5e]/80 px-9 py-3.5 text-xs font-medium tracking-[0.22em] text-amber-50 uppercase shadow-[0_0_40px_rgba(246,168,215,0.32)] transition-all duration-300 active:scale-95 hover:scale-105 hover:border-amber-200/90 hover:shadow-[0_0_55px_rgba(255,233,184,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 sm:text-sm"
           >
             <Sparkles className="h-4 w-4 text-amber-200" />
             <span>{FAIRYTALE_CONFIG.enterButtonLabel}</span>

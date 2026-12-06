@@ -55,6 +55,25 @@ export function MoonScene({ onNext }: MoonSceneProps) {
 
   return (
     <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-hidden px-4 pb-20 pt-14 text-center sm:px-6 md:pt-16">
+      {/* Silver Moonlit Water Horizon */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 180"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute bottom-0 left-0 h-24 w-full opacity-80 sm:h-32"
+      >
+        <path
+          d="M0 95 Q 360 75 720 98 T 1440 88 L 1440 180 L 0 180 Z"
+          fill="url(#moonLake)"
+        />
+        <defs>
+          <linearGradient id="moonLake" x1="720" y1="80" x2="720" y2="180" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#261b52" stopOpacity="0.65" />
+            <stop offset="1" stopColor="#080616" />
+          </linearGradient>
+        </defs>
+      </svg>
+
       {/* Shooting Star Streak */}
       <div
         ref={shootingStarRef}
