@@ -38,7 +38,7 @@ export function FairytaleExperience() {
   };
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#070615]">
+    <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#070615]">
       <LoadingCurtain visible={loading} />
       <AmbientBackdrop dimmed={scene === "finale"} />
 

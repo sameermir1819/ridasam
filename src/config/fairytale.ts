@@ -28,6 +28,7 @@ export const FAIRYTALE_CONFIG = {
   recipientDisplay: "Rida",
   welcomeWhisper:
     "Somewhere between dreams and magic, a little world was created for you...",
+  dedicationBadge: "For Rida · Crafted by Sam",
   enterButtonLabel: "Enter My World",
 
   garden: {
@@ -122,7 +123,7 @@ With love.`,
   finale: {
     quote:
       "Rida, if I could create a universe, I would still make my favourite part of it you.",
-    finalLine: "Made especially for you.",
+    finalLine: "Made especially for you — Always, Sam.",
     replayLabel: "Replay the Fairytale",
   },
 } as const;

@@ -126,12 +126,21 @@ export function WelcomeScene({ onEnter }: WelcomeSceneProps) {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-2xl">
+      <div className="relative z-10 max-w-2xl px-2">
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-pink-200/30 bg-[#181038]/70 px-4 py-1.5 text-[11px] font-medium tracking-[0.18em] text-amber-200/90 uppercase"
+        >
+          {FAIRYTALE_CONFIG.dedicationBadge}
+        </motion.div>
+
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-fairytale mx-auto mb-6 max-w-xl text-xl italic leading-relaxed text-purple-100/90 md:text-2xl"
+          className="font-fairytale mx-auto mb-5 max-w-xl text-lg italic leading-relaxed text-purple-100/90 sm:text-xl md:text-2xl"
         >
           &ldquo;{FAIRYTALE_CONFIG.welcomeWhisper}&rdquo;
         </motion.p>

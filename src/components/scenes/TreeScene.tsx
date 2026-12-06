@@ -44,7 +44,10 @@ export function TreeScene({ onNext }: TreeSceneProps) {
     <section className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden px-4 pb-24 pt-16 md:px-10 md:pt-20">
       {/* Title */}
       <div className="relative z-10 text-center">
-        <h2 className="font-fairytale text-3xl font-medium text-pink-100 md:text-4xl">
+        <span className="mb-1.5 inline-block rounded-full border border-purple-200/20 bg-[#150f30]/75 px-3 py-1 text-[10px] tracking-[0.16em] text-amber-200/90 uppercase">
+          Hearts Opened: {clicksCount} · 16 Total
+        </span>
+        <h2 className="font-fairytale text-2xl font-medium text-pink-100 sm:text-3xl md:text-4xl">
           {FAIRYTALE_CONFIG.tree.title}
         </h2>
         <p className="mt-1 text-xs text-purple-200/80 md:text-sm">
@@ -87,7 +90,7 @@ export function TreeScene({ onNext }: TreeSceneProps) {
               onClick={() => handleHeartClick(idx)}
               aria-label={`Appreciation heart ${idx + 1}`}
               style={{ left: pos.left, top: pos.top }}
-              className="animate-float-slow absolute z-20 -translate-x-1/2 -translate-y-1/2 p-2 transition-transform duration-300 hover:scale-125 focus:outline-none"
+              className="animate-float-slow absolute z-20 flex min-h-[44px] min-w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center p-2 transition-transform duration-300 active:scale-125 hover:scale-125 focus:outline-none"
             >
               <svg
                 width={isSelected ? 34 : 26}

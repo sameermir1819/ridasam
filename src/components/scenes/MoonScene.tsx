@@ -14,6 +14,8 @@ interface MoonSceneProps {
 export function MoonScene({ onNext }: MoonSceneProps) {
   const shootingStarRef = useRef<HTMLDivElement | null>(null);
   const [wishIdx, setWishIdx] = useState<number | null>(null);
+  const [personalWish, setPersonalWish] = useState("");
+  const [sentWishText, setSentWishText] = useState<string | null>(null);
   const [wishing, setWishing] = useState(false);
 
   const handleMakeWish = () => {
@@ -45,6 +47,7 @@ export function MoonScene({ onNext }: MoonSceneProps) {
       setWishing(false);
     }
 
+    setSentWishText(personalWish.trim() || null);
     setWishIdx((prev) =>
       prev === null ? 0 : (prev + 1) % FAIRYTALE_CONFIG.moon.wishMessages.length
     );
@@ -123,29 +126,46 @@ export function MoonScene({ onNext }: MoonSceneProps) {
           </svg>
         </div>
 
-        {/* Wish Button */}
-        <button
-          type="button"
-          onClick={handleMakeWish}
-          className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-amber-200/55 bg-gradient-to-r from-purple-900/70 via-pink-900/55 to-indigo-900/70 px-7 py-3.5 text-sm font-medium tracking-[0.16em] text-amber-50 uppercase shadow-[0_0_35px_rgba(255,233,184,0.28)] backdrop-blur-md transition-all hover:scale-105 hover:shadow-[0_0_50px_rgba(246,168,215,0.45)]"
-        >
-          <Sparkles className="h-4 w-4 text-amber-200" />
-          <span>{FAIRYTALE_CONFIG.moon.buttonLabel}</span>
-        </button>
+        {/* Personal Wish Input (Mobile-Friendly) */}
+        <div className="mt-6 flex w-full max-w-sm flex-col items-center gap-3">
+          <input
+            type="text"
+            value={personalWish}
+            onChange={(e) => setPersonalWish(e.target.value)}
+            maxLength={90}
+            placeholder="Whisper a wish to the night sky..."
+            aria-label="Write your wish"
+            className="w-full rounded-full border border-purple-200/25 bg-[#150e32]/80 px-5 py-3 text-center text-sm text-pink-50 placeholder:text-purple-200/50 focus:border-amber-200/70 focus:outline-none"
+          />
+
+          <button
+            type="button"
+            onClick={handleMakeWish}
+            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-amber-200/55 bg-gradient-to-r from-purple-900/70 via-pink-900/55 to-indigo-900/70 px-7 py-3 text-sm font-medium tracking-[0.16em] text-amber-50 uppercase shadow-[0_0_35px_rgba(255,233,184,0.28)] transition-all active:scale-95 hover:scale-105 hover:shadow-[0_0_50px_rgba(246,168,215,0.45)]"
+          >
+            <Sparkles className="h-4 w-4 text-amber-200" />
+            <span>{FAIRYTALE_CONFIG.moon.buttonLabel}</span>
+          </button>
+        </div>
 
         {/* Revealed Wish */}
-        <div className="mt-5 min-h-[84px] max-w-lg">
+        <div className="mt-4 min-h-[84px] max-w-lg">
           <AnimatePresence mode="wait">
             {wishIdx !== null && (
               <motion.div
-                key={wishIdx}
+                key={`${wishIdx}-${sentWishText ?? ""}`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.45 }}
-                className="rounded-2xl border border-amber-200/25 bg-[#150e32]/80 px-6 py-4 backdrop-blur-md"
+                transition={{ duration: 0.4 }}
+                className="rounded-2xl border border-amber-200/25 bg-[#150e32]/85 px-5 py-3.5"
               >
-                <p className="font-fairytale text-lg italic text-amber-50 md:text-xl">
+                {sentWishText && (
+                  <p className="mb-1 text-xs font-medium tracking-wide text-amber-200/90">
+                    Your wish &ldquo;{sentWishText}&rdquo; is in the stars
+                  </p>
+                )}
+                <p className="font-fairytale text-base italic text-amber-50 sm:text-lg md:text-xl">
                   {FAIRYTALE_CONFIG.moon.wishMessages[wishIdx]}
                 </p>
               </motion.div>

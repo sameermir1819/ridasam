@@ -23,7 +23,7 @@ export function GardenScene({ onNext }: GardenSceneProps) {
     text: string;
   } | null>(null);
   const [bloomedFlowers, setBloomedFlowers] = useState<number[]>([]);
-  const [discoveredCount, setDiscoveredCount] = useState(0);
+  const [discoveredKeys, setDiscoveredKeys] = useState<string[]>([]);
   const [sparkDots, setSparkDots] = useState<SparkDot[]>([]);
   const [fireflyBurstId, setFireflyBurstId] = useState<number | null>(null);
   const [stoneLit, setStoneLit] = useState(false);
@@ -58,10 +58,10 @@ export function GardenScene({ onNext }: GardenSceneProps) {
     return () => ctx.revert();
   }, []);
 
-  const reveal = (kind: string, text: string, pitch = 0) => {
+  const reveal = (key: string, kind: string, text: string, pitch = 0) => {
     fairytaleAudio.playSparkleChime(pitch);
     setActiveMessage({ kind, text });
-    setDiscoveredCount((c) => c + 1);
+    setDiscoveredKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
   };
 
   const handleFlowerClick = (idx: number) => {
@@ -69,7 +69,7 @@ export function GardenScene({ onNext }: GardenSceneProps) {
       setBloomedFlowers((prev) => [...prev, idx]);
     }
     const compliments = FAIRYTALE_CONFIG.garden.flowerCompliments;
-    reveal("Enchanted Bloom", compliments[idx % compliments.length], idx);
+    reveal(`flower-${idx}`, "Enchanted Bloom", compliments[idx % compliments.length], idx);
   };
 
   const handleButterflyClick = (
@@ -81,7 +81,9 @@ export function GardenScene({ onNext }: GardenSceneProps) {
       kind: "Moonlight Butterfly",
       text: "A trail of stardust follows its wings across the garden.",
     });
-    setDiscoveredCount((c) => c + 1);
+    setDiscoveredKeys((prev) =>
+      prev.includes(`butterfly-${idx}`) ? prev : [...prev, `butterfly-${idx}`]
+    );
 
     const el = ref.current;
     if (!el) return;
@@ -119,17 +121,17 @@ export function GardenScene({ onNext }: GardenSceneProps) {
     setFireflyBurstId(idx);
     window.setTimeout(() => setFireflyBurstId(null), 900);
     const secrets = FAIRYTALE_CONFIG.garden.fireflySecrets;
-    reveal("Firefly Secret", secrets[idx % secrets.length], 3);
+    reveal(`firefly-${idx}`, "Firefly Secret", secrets[idx % secrets.length], 3);
   };
 
   const handleStarClick = (idx: number) => {
     const wishes = FAIRYTALE_CONFIG.garden.starWishes;
-    reveal("Starlight Wish", wishes[idx % wishes.length], 5);
+    reveal(`star-${idx}`, "Starlight Wish", wishes[idx % wishes.length], 5);
   };
 
   const handleStoneClick = () => {
     setStoneLit(true);
-    reveal("Ancient Rune Stone", FAIRYTALE_CONFIG.garden.stoneSurprise, 1);
+    reveal("stone", "Ancient Rune Stone", FAIRYTALE_CONFIG.garden.stoneSurprise, 1);
   };
 
   return (
@@ -168,7 +170,10 @@ export function GardenScene({ onNext }: GardenSceneProps) {
 
       {/* Scene Header */}
       <div className="relative z-10 mx-auto max-w-xl text-center">
-        <h2 className="font-fairytale text-3xl font-medium text-pink-100 md:text-4xl">
+        <span className="mb-1.5 inline-block rounded-full border border-purple-200/20 bg-[#150f30]/75 px-3 py-1 text-[10px] tracking-[0.16em] text-amber-200/90 uppercase">
+          Wonders Found: {discoveredKeys.length} / 12
+        </span>
+        <h2 className="font-fairytale text-2xl font-medium text-pink-100 sm:text-3xl md:text-4xl">
           {FAIRYTALE_CONFIG.garden.title}
         </h2>
         <p className="mt-1 text-xs text-purple-200/75 md:text-sm">
@@ -404,9 +409,9 @@ export function GardenScene({ onNext }: GardenSceneProps) {
             fairytaleAudio.playSparkleChime(2);
             onNext();
           }}
-          className="relative z-20 inline-flex items-center gap-2 rounded-full border border-pink-200/35 bg-[#1b123d]/80 px-5 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase backdrop-blur-md transition-all hover:scale-105 hover:border-amber-200/70"
+          className="relative z-20 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-pink-200/35 bg-[#1b123d]/85 px-5 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase transition-all active:scale-95 hover:scale-105 hover:border-amber-200/70"
         >
-          <span>{discoveredCount > 0 ? "Continue" : "Next Scene"}</span>
+          <span>{discoveredKeys.length > 0 ? "Continue" : "Next Scene"}</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </button>
       </div>
