@@ -135,7 +135,7 @@ export function GardenScene({ onNext }: GardenSceneProps) {
   };
 
   return (
-    <section className="relative flex h-full w-full flex-col justify-between overflow-hidden px-4 pb-24 pt-16 md:px-10 md:pt-20">
+    <section className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-hidden px-4 pb-20 pt-14 sm:px-6 md:px-10 md:pt-16">
       {/* Falling Petals */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {Array.from({ length: 10 }).map((_, i) => (
@@ -203,7 +203,7 @@ export function GardenScene({ onNext }: GardenSceneProps) {
       </div>
 
       {/* Revealed Message Banner */}
-      <div className="relative z-20 mx-auto flex min-h-[76px] w-full max-w-xl items-center justify-center px-2">
+      <div className="relative z-20 mx-auto my-2 flex min-h-[68px] w-full max-w-xl items-center justify-center px-1">
         <AnimatePresence mode="wait">
           {activeMessage && (
             <motion.div
@@ -212,12 +212,12 @@ export function GardenScene({ onNext }: GardenSceneProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35 }}
-              className="rounded-2xl border border-pink-200/25 bg-[#150f30]/80 px-6 py-3.5 text-center shadow-[0_0_35px_rgba(199,166,255,0.2)] backdrop-blur-md"
+              className="w-full rounded-2xl border border-pink-200/25 bg-[#150f30]/85 px-4 py-3 text-center shadow-[0_0_35px_rgba(199,166,255,0.2)] sm:px-6 sm:py-3.5"
             >
-              <span className="block text-[11px] font-medium tracking-[0.18em] text-amber-200/90 uppercase">
+              <span className="block text-[10px] font-medium tracking-[0.18em] text-amber-200/90 uppercase sm:text-[11px]">
                 {activeMessage.kind}
               </span>
-              <p className="font-fairytale mt-1 text-lg italic text-pink-50 md:text-xl">
+              <p className="font-fairytale mt-1 text-base italic text-pink-50 sm:text-lg md:text-xl">
                 {activeMessage.text}
               </p>
             </motion.div>
@@ -225,34 +225,17 @@ export function GardenScene({ onNext }: GardenSceneProps) {
         </AnimatePresence>
       </div>
 
-      {/* Interactive Garden Floor: Trees, Butterflies, Fireflies, Flowers, Rune Stone */}
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 items-end justify-between gap-2 pb-4">
-        {/* Left Enchanted Tree Silhouette */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 180 260"
-          className="animate-sway pointer-events-none hidden h-56 w-auto opacity-65 md:block"
-        >
-          <path
-            d="M40 260 C48 190, 52 150, 75 100 C85 80, 120 65, 145 52 M72 135 C50 115, 30 110, 12 95 M82 110 C105 95, 130 98, 155 86"
-            stroke="#36225e"
-            strokeWidth="8"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle cx="145" cy="52" r="24" fill="rgba(246,168,215,0.22)" />
-          <circle cx="16" cy="95" r="20" fill="rgba(199,166,255,0.2)" />
-        </svg>
-
+      {/* Interactive Garden Floor: Butterflies, Fireflies, Flowers, Rune Stone */}
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-end gap-4 pb-2">
         {/* Interactive Butterflies (Floating mid-air) */}
         <button
           ref={butterfly1Ref}
           type="button"
           onClick={() => handleButterflyClick(butterfly1Ref, 0)}
           aria-label="Glowing butterfly 1"
-          className="absolute left-[18%] top-[34%] z-20 p-2 focus:outline-none"
+          className="absolute left-[6%] top-[12%] z-20 flex min-h-[44px] min-w-[44px] items-center justify-center p-2 focus:outline-none sm:left-[16%] sm:top-[20%]"
         >
-          <svg width="42" height="36" viewBox="0 0 42 36" fill="none">
+          <svg width="36" height="30" viewBox="0 0 42 36" fill="none" className="sm:h-9 sm:w-10">
             <g className="animate-wing">
               <path d="M21 18C14 6 2 8 4 19C6 27 16 25 21 18Z" fill="#F6A8D7" fillOpacity="0.9" />
               <path d="M21 18C28 6 40 8 38 19C36 27 26 25 21 18Z" fill="#C7A6FF" fillOpacity="0.9" />
@@ -268,9 +251,9 @@ export function GardenScene({ onNext }: GardenSceneProps) {
           type="button"
           onClick={() => handleButterflyClick(butterfly2Ref, 1)}
           aria-label="Glowing butterfly 2"
-          className="absolute right-[18%] top-[30%] z-20 p-2 focus:outline-none"
+          className="absolute right-[6%] top-[10%] z-20 flex min-h-[44px] min-w-[44px] items-center justify-center p-2 focus:outline-none sm:right-[16%] sm:top-[18%]"
         >
-          <svg width="38" height="32" viewBox="0 0 42 36" fill="none">
+          <svg width="34" height="28" viewBox="0 0 42 36" fill="none" className="sm:h-8 sm:w-9">
             <g className="animate-wing">
               <path d="M21 18C14 6 2 8 4 19C6 27 16 25 21 18Z" fill="#C7A6FF" fillOpacity="0.9" />
               <path d="M21 18C28 6 40 8 38 19C36 27 26 25 21 18Z" fill="#F6A8D7" fillOpacity="0.9" />
@@ -281,9 +264,9 @@ export function GardenScene({ onNext }: GardenSceneProps) {
 
         {/* Interactive Fireflies */}
         {[
-          { left: "12%", top: "55%" },
-          { left: "50%", top: "44%" },
-          { left: "84%", top: "52%" },
+          { left: "14%", top: "48%" },
+          { left: "50%", top: "36%" },
+          { left: "86%", top: "46%" },
         ].map((pos, idx) => (
           <button
             key={idx}
@@ -291,20 +274,20 @@ export function GardenScene({ onNext }: GardenSceneProps) {
             onClick={() => handleFireflyClick(idx)}
             aria-label={`Magical firefly ${idx + 1}`}
             style={{ left: pos.left, top: pos.top }}
-            className="animate-float-slow absolute z-20 -translate-x-1/2 p-3 focus:outline-none"
+            className="animate-float-slow absolute z-20 flex min-h-[44px] min-w-[44px] -translate-x-1/2 items-center justify-center p-3 focus:outline-none"
           >
             <span
               className={`block h-3.5 w-3.5 rounded-full bg-amber-200 transition-transform duration-300 ${
                 fireflyBurstId === idx
-                  ? "scale-[2.6] shadow-[0_0_28px_#ffe9b8]"
+                  ? "scale-[2.4] shadow-[0_0_28px_#ffe9b8]"
                   : "shadow-[0_0_16px_#ffe9b8]"
               }`}
             />
           </button>
         ))}
 
-        {/* Interactive Glowing Flowers */}
-        <div className="flex flex-1 items-end justify-center gap-5 sm:gap-10">
+        {/* Flowers + Rune Stone Row (Always fits 320px+ phones) */}
+        <div className="flex w-full items-end justify-center gap-3 sm:gap-8">
           {[0, 1, 2].map((idx) => {
             const bloomed = bloomedFlowers.includes(idx);
             return (
@@ -313,19 +296,18 @@ export function GardenScene({ onNext }: GardenSceneProps) {
                 type="button"
                 onClick={() => handleFlowerClick(idx)}
                 aria-label={`Glowing flower ${idx + 1}`}
-                className="group relative flex flex-col items-center p-2 focus:outline-none"
+                className="group relative flex min-h-[44px] min-w-[44px] flex-col items-center p-1 focus:outline-none sm:p-2"
               >
                 <span
-                  className={`absolute top-2 h-14 w-14 rounded-full blur-xl transition-all duration-500 ${
+                  className={`absolute top-2 h-11 w-11 rounded-full blur-xl transition-all duration-500 sm:h-14 sm:w-14 ${
                     bloomed ? "bg-pink-300/45 scale-125" : "bg-purple-300/20 group-hover:bg-pink-300/35"
                   }`}
                 />
                 <motion.svg
-                  width="66"
-                  height="88"
                   viewBox="0 0 66 88"
                   fill="none"
-                  animate={{ scale: bloomed ? 1.15 : 1 }}
+                  className="h-16 w-12 sm:h-22 sm:w-16"
+                  animate={{ scale: bloomed ? 1.12 : 1 }}
                   transition={{ type: "spring", stiffness: 220, damping: 14 }}
                 >
                   <path
@@ -377,14 +359,14 @@ export function GardenScene({ onNext }: GardenSceneProps) {
             type="button"
             onClick={handleStoneClick}
             aria-label="Glowing rune stone"
-            className="group relative flex flex-col items-center p-2 focus:outline-none"
+            className="group relative flex min-h-[44px] min-w-[44px] flex-col items-center p-1 focus:outline-none sm:p-2"
           >
             <span
               className={`absolute inset-1 rounded-full blur-xl transition-all duration-500 ${
                 stoneLit ? "bg-amber-200/45" : "bg-indigo-400/20 group-hover:bg-purple-300/35"
               }`}
             />
-            <svg width="64" height="58" viewBox="0 0 64 58" fill="none">
+            <svg viewBox="0 0 64 58" fill="none" className="h-12 w-12 sm:h-14 sm:w-16">
               <path
                 d="M12 52C8 36 16 14 32 10C48 14 56 36 52 52H12Z"
                 fill="#221947"
@@ -409,7 +391,7 @@ export function GardenScene({ onNext }: GardenSceneProps) {
             fairytaleAudio.playSparkleChime(2);
             onNext();
           }}
-          className="relative z-20 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-pink-200/35 bg-[#1b123d]/85 px-5 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase transition-all active:scale-95 hover:scale-105 hover:border-amber-200/70"
+          className="relative z-20 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-pink-200/35 bg-[#1b123d]/85 px-6 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase transition-all active:scale-95 hover:scale-105 hover:border-amber-200/70"
         >
           <span>{discoveredKeys.length > 0 ? "Continue" : "Next Scene"}</span>
           <ArrowRight className="h-3.5 w-3.5" />

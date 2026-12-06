@@ -61,7 +61,7 @@ export function FairytaleExperience() {
       </div>
 
       {/* Active Scene Stage */}
-      <div className="relative z-10 h-full w-full">
+      <div className="relative z-10 h-full w-full overflow-y-auto overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={scene}
@@ -69,7 +69,7 @@ export function FairytaleExperience() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="h-full w-full"
+            className="min-h-full w-full"
           >
             {scene === "welcome" && (
               <WelcomeScene onEnter={() => setScene("garden")} />

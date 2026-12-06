@@ -35,8 +35,8 @@ export function LetterScene({ onNext }: LetterSceneProps) {
   const finishedTyping = typedCount >= fullText.length;
 
   return (
-    <section className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-4 pb-20 pt-16 md:px-8">
-      <h2 className="font-fairytale mb-2 text-center text-3xl font-medium text-pink-100 md:text-4xl">
+    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden px-4 pb-20 pt-14 md:px-8">
+      <h2 className="font-fairytale mb-2 text-center text-2xl font-medium text-pink-100 sm:text-3xl md:text-4xl">
         {FAIRYTALE_CONFIG.letter.title}
       </h2>
 
@@ -86,8 +86,8 @@ export function LetterScene({ onNext }: LetterSceneProps) {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="mt-4 flex w-full max-w-xl flex-col items-center"
           >
-            <div className="max-h-[58vh] w-full overflow-y-auto rounded-2xl border border-amber-200/35 bg-gradient-to-b from-[#fff7f0]/95 to-[#fce9f3]/95 p-6 text-left text-[#2d1636] shadow-[0_25px_75px_rgba(0,0,0,0.55)] md:p-8">
-              <p className="font-fairytale whitespace-pre-line text-lg leading-relaxed md:text-xl">
+            <div className="max-h-[50dvh] w-full overflow-y-auto rounded-2xl border border-amber-200/35 bg-gradient-to-b from-[#fff7f0]/95 to-[#fce9f3]/95 p-5 text-left text-[#2d1636] shadow-[0_25px_75px_rgba(0,0,0,0.55)] sm:p-8">
+              <p className="font-fairytale whitespace-pre-line text-base leading-relaxed sm:text-lg md:text-xl">
                 {fullText.slice(0, typedCount)}
                 {!finishedTyping && (
                   <span className="ml-0.5 inline-block h-5 w-0.5 animate-pulse bg-pink-500 align-middle" />

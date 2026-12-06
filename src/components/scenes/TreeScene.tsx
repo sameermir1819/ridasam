@@ -41,7 +41,7 @@ export function TreeScene({ onNext }: TreeSceneProps) {
   };
 
   return (
-    <section className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden px-4 pb-24 pt-16 md:px-10 md:pt-20">
+    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-hidden px-4 pb-20 pt-14 sm:px-6 md:px-10 md:pt-16">
       {/* Title */}
       <div className="relative z-10 text-center">
         <span className="mb-1.5 inline-block rounded-full border border-purple-200/20 bg-[#150f30]/75 px-3 py-1 text-[10px] tracking-[0.16em] text-amber-200/90 uppercase">
@@ -56,13 +56,13 @@ export function TreeScene({ onNext }: TreeSceneProps) {
       </div>
 
       {/* Giant Glowing Cherry Blossom Tree + Clickable Hearts */}
-      <div className="relative mx-auto flex w-full max-w-3xl flex-1 items-center justify-center">
-        <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-pink-300/15 blur-3xl md:h-96 md:w-96" />
+      <div className="relative mx-auto my-2 flex h-[230px] w-[290px] shrink-0 items-center justify-center sm:h-[300px] sm:w-[380px] md:h-[340px] md:w-[440px]">
+        <div className="pointer-events-none absolute h-56 w-56 rounded-full bg-pink-300/15 blur-3xl sm:h-72 sm:w-72" />
 
         <svg
           aria-hidden="true"
           viewBox="0 0 420 340"
-          className="animate-sway pointer-events-none h-[48vh] w-auto max-w-full"
+          className="animate-sway pointer-events-none h-full w-full"
         >
           {/* Trunk & Branches */}
           <path
@@ -134,7 +134,7 @@ export function TreeScene({ onNext }: TreeSceneProps) {
             fairytaleAudio.playSparkleChime(2);
             onNext();
           }}
-          className="inline-flex items-center gap-2 rounded-full border border-pink-200/35 bg-[#1c1340]/80 px-6 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase backdrop-blur-md transition-all hover:scale-105 hover:border-amber-200/75"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-pink-200/35 bg-[#1c1340]/85 px-6 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase transition-all active:scale-95 hover:scale-105 hover:border-amber-200/75"
         >
           <span>Continue to Moonlight</span>
           <ArrowRight className="h-3.5 w-3.5" />

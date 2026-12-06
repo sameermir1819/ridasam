@@ -34,16 +34,16 @@ export function GiftScene({ onNext }: GiftSceneProps) {
   };
 
   return (
-    <section className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-16 text-center">
+    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden px-4 pb-20 pt-14 text-center sm:px-6">
       <motion.h2
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="font-fairytale mb-3 text-3xl font-medium text-pink-100 md:text-4xl"
+        className="font-fairytale mb-2 text-2xl font-medium text-pink-100 sm:text-3xl md:text-4xl"
       >
         {FAIRYTALE_CONFIG.gift.title}
       </motion.h2>
 
-      <p className="mb-8 max-w-md text-xs text-purple-200/80 md:text-sm">
+      <p className="mb-6 max-w-md text-xs text-purple-200/80 md:text-sm">
         {opened
           ? "A little piece of magic, unwrapped just for you."
           : FAIRYTALE_CONFIG.gift.closedPrompt}
@@ -122,7 +122,7 @@ export function GiftScene({ onNext }: GiftSceneProps) {
           className="group relative cursor-pointer focus:outline-none"
         >
           <div className="absolute -inset-6 rounded-full bg-pink-300/15 blur-2xl transition-all group-hover:bg-amber-200/25" />
-          <svg width="160" height="150" viewBox="0 0 160 150" fill="none">
+          <svg viewBox="0 0 160 150" fill="none" className="h-32 w-36 sm:h-40 sm:w-44">
             {/* Lid */}
             <motion.g
               animate={

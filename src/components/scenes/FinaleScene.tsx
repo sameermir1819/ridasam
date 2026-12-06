@@ -61,7 +61,7 @@ export function FinaleScene({ onReplay }: FinaleSceneProps) {
           if (data[(y * ow + x) * 4 + 3] > 128) {
             points.push({
               x: width / 2 - ow / 2 + x,
-              y: height * 0.34 - oh / 2 + y,
+              y: height * (width < 640 ? 0.28 : 0.34) - oh / 2 + y,
             });
           }
         }
@@ -133,7 +133,7 @@ export function FinaleScene({ onReplay }: FinaleSceneProps) {
   }, []);
 
   return (
-    <section className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden bg-[#04030c]/70 px-6 pb-24 text-center transition-colors duration-1000">
+    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-end overflow-x-hidden bg-[#04030c]/70 px-5 pb-20 pt-16 text-center transition-colors duration-1000">
       {/* Gathering Particle Name Canvas */}
       <canvas
         ref={canvasRef}
@@ -199,7 +199,7 @@ export function FinaleScene({ onReplay }: FinaleSceneProps) {
         transition={{ duration: 1.1 }}
         className="relative z-10 max-w-2xl"
       >
-        <p className="font-fairytale text-2xl italic leading-relaxed text-pink-50 md:text-3xl">
+        <p className="font-fairytale text-xl italic leading-relaxed text-pink-50 sm:text-2xl md:text-3xl">
           &ldquo;{FAIRYTALE_CONFIG.finale.quote}&rdquo;
         </p>
         <p className="mt-4 text-xs font-medium tracking-[0.22em] text-amber-200/90 uppercase">

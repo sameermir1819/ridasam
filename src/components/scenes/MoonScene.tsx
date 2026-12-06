@@ -54,7 +54,7 @@ export function MoonScene({ onNext }: MoonSceneProps) {
   };
 
   return (
-    <section className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden px-6 pb-24 pt-16 text-center md:pt-20">
+    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-hidden px-4 pb-20 pt-14 text-center sm:px-6 md:pt-16">
       {/* Shooting Star Streak */}
       <div
         ref={shootingStarRef}
@@ -106,11 +106,9 @@ export function MoonScene({ onNext }: MoonSceneProps) {
           <div className="absolute -inset-12 rounded-full bg-amber-100/20 blur-3xl" />
           <div className="absolute -inset-6 rounded-full bg-pink-200/15 blur-2xl" />
           <svg
-            width="180"
-            height="180"
             viewBox="0 0 180 180"
             fill="none"
-            className="h-36 w-36 md:h-44 md:w-44"
+            className="h-24 w-24 sm:h-36 sm:w-36 md:h-44 md:w-44"
           >
             <circle cx="90" cy="90" r="76" fill="url(#fullMoonGrad)" />
             <circle cx="64" cy="70" r="14" fill="rgba(180,145,210,0.16)" />
