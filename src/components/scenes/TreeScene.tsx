@@ -1,0 +1,142 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { FAIRYTALE_CONFIG } from "@/config/fairytale";
+import { fairytaleAudio } from "@/lib/audio";
+
+interface TreeSceneProps {
+  onNext: () => void;
+}
+
+const HEART_NODES = [
+  { left: "26%", top: "24%" },
+  { left: "40%", top: "16%" },
+  { left: "58%", top: "17%" },
+  { left: "72%", top: "26%" },
+  { left: "22%", top: "40%" },
+  { left: "36%", top: "33%" },
+  { left: "52%", top: "30%" },
+  { left: "66%", top: "38%" },
+  { left: "77%", top: "43%" },
+];
+
+export function TreeScene({ onNext }: TreeSceneProps) {
+  const [lastMsgIdx, setLastMsgIdx] = useState<number | null>(null);
+  const [activeHeart, setActiveHeart] = useState<number | null>(null);
+  const [clicksCount, setClicksCount] = useState(0);
+
+  const handleHeartClick = (heartIdx: number) => {
+    const messages = FAIRYTALE_CONFIG.tree.heartMessages;
+    let nextIdx = Math.floor(Math.random() * messages.length);
+    // Guarantee no immediate repetition
+    if (messages.length > 1 && nextIdx === lastMsgIdx) {
+      nextIdx = (nextIdx + 1) % messages.length;
+    }
+    setLastMsgIdx(nextIdx);
+    setActiveHeart(heartIdx);
+    setClicksCount((c) => c + 1);
+    fairytaleAudio.playSparkleChime(heartIdx % 5);
+  };
+
+  return (
+    <section className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden px-4 pb-24 pt-16 md:px-10 md:pt-20">
+      {/* Title */}
+      <div className="relative z-10 text-center">
+        <h2 className="font-fairytale text-3xl font-medium text-pink-100 md:text-4xl">
+          {FAIRYTALE_CONFIG.tree.title}
+        </h2>
+        <p className="mt-1 text-xs text-purple-200/80 md:text-sm">
+          {FAIRYTALE_CONFIG.tree.subtitle}
+        </p>
+      </div>
+
+      {/* Giant Glowing Cherry Blossom Tree + Clickable Hearts */}
+      <div className="relative mx-auto flex w-full max-w-3xl flex-1 items-center justify-center">
+        <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-pink-300/15 blur-3xl md:h-96 md:w-96" />
+
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 420 340"
+          className="animate-sway pointer-events-none h-[48vh] w-auto max-w-full"
+        >
+          {/* Trunk & Branches */}
+          <path
+            d="M210 335 C206 270, 200 230, 210 180 C216 145, 250 115, 295 92 M208 200 C175 165, 130 140, 96 112 M210 175 C195 130, 175 95, 165 65 M215 160 C248 140, 285 135, 325 128"
+            stroke="#3d245e"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Glowing Cherry Blossom Canopy */}
+          <circle cx="210" cy="105" r="78" fill="rgba(246,168,215,0.22)" />
+          <circle cx="135" cy="128" r="62" fill="rgba(199,166,255,0.2)" />
+          <circle cx="285" cy="126" r="64" fill="rgba(246,168,215,0.24)" />
+          <circle cx="170" cy="72" r="52" fill="rgba(255,212,235,0.22)" />
+          <circle cx="255" cy="76" r="50" fill="rgba(199,166,255,0.22)" />
+        </svg>
+
+        {/* Clickable Floating Hearts */}
+        {HEART_NODES.map((pos, idx) => {
+          const isSelected = activeHeart === idx;
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => handleHeartClick(idx)}
+              aria-label={`Appreciation heart ${idx + 1}`}
+              style={{ left: pos.left, top: pos.top }}
+              className="animate-float-slow absolute z-20 -translate-x-1/2 -translate-y-1/2 p-2 transition-transform duration-300 hover:scale-125 focus:outline-none"
+            >
+              <svg
+                width={isSelected ? 34 : 26}
+                height={isSelected ? 32 : 24}
+                viewBox="0 0 28 26"
+                fill="none"
+                className="drop-shadow-[0_0_12px_rgba(246,168,215,0.85)]"
+              >
+                <path
+                  d="M14 24C14 24 2 16 2 8.2C2 4.3 5 1.2 8.8 1.2C11.1 1.2 13 2.4 14 4.1C15 2.4 16.9 1.2 19.2 1.2C23 1.2 26 4.3 26 8.2C26 16 14 24 14 24Z"
+                  fill={isSelected ? "#FFE9B8" : "#F6A8D7"}
+                />
+              </svg>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Appreciation Message + Continue */}
+      <div className="relative z-20 flex w-full max-w-xl flex-col items-center gap-4">
+        <AnimatePresence mode="wait">
+          {lastMsgIdx !== null && (
+            <motion.div
+              key={`${lastMsgIdx}-${clicksCount}`}
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
+              className="w-full rounded-2xl border border-pink-200/25 bg-[#150e32]/85 px-6 py-4 text-center shadow-[0_0_32px_rgba(246,168,215,0.2)] backdrop-blur-md"
+            >
+              <p className="font-fairytale text-lg italic text-pink-50 md:text-xl">
+                &ldquo;{FAIRYTALE_CONFIG.tree.heartMessages[lastMsgIdx]}&rdquo;
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => {
+            fairytaleAudio.playSparkleChime(2);
+            onNext();
+          }}
+          className="inline-flex items-center gap-2 rounded-full border border-pink-200/35 bg-[#1c1340]/80 px-6 py-2.5 text-xs font-medium tracking-wider text-pink-100 uppercase backdrop-blur-md transition-all hover:scale-105 hover:border-amber-200/75"
+        >
+          <span>Continue to Moonlight</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </section>
+  );
+}
