@@ -13,11 +13,7 @@ export function IntroScreen({ onOpen }: IntroScreenProps) {
       exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.55 } }}
       className="relative z-20 flex min-h-[100dvh] w-full flex-col items-center justify-center px-8 text-center"
     >
-      {/* Subtle Architectural Hairline Ring */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-[#D4AF65]/12 sm:h-[400px] sm:w-[400px]"
-      />
+      {/* Subtle Ambient Crimson Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#400510]/45 blur-3xl"
