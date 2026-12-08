@@ -1,10 +1,11 @@
 :root {
   --bg-black: #050405;
+  --card-solid: #170b0e;
+  --card-back: #1c0d11;
   --crimson: #b81427;
-  --crimson-deep: #6e0612;
-  --gold: #c4a068;
-  --ivory: #f2e8ea;
-  --muted: #a6888d;
+  --gold: #c9a66b;
+  --ivory: #f4eaec;
+  --muted: #b09399;
 
   --font-royal: "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -25,29 +26,31 @@ body {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #170408 0%, var(--bg-black) 68%);
+  background-color: var(--bg-black);
   color: var(--ivory);
   font-family: var(--font-sans);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle Matte Velvet Grain */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .hidden {
   display: none !important;
 }
 
-#dust-canvas {
+/* Real Rose Petals Background */
+.petals-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(5, 4, 5, 0.35) 0%, rgba(5, 4, 5, 0.9) 84%),
+    url("assets/petals-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+#petals-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -63,31 +66,29 @@ body::after {
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
   height: 100dvh;
   margin: 0 auto;
   padding:
-    max(0.9rem, env(safe-area-inset-top))
-    1.25rem
-    max(1.3rem, env(safe-area-inset-bottom));
+    max(0.85rem, env(safe-area-inset-top))
+    1.15rem
+    max(1rem, env(safe-area-inset-bottom));
 }
 
-/* Top Bar */
+/* Top Crest */
 .top-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  justify-content: center;
 }
 
 .crest {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.9rem;
+  padding: 0.42rem 0.95rem;
   border-radius: 999px;
-  background: #0e0507;
-  border: 1px solid rgba(184, 20, 39, 0.35);
+  background: #12080a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -107,185 +108,258 @@ body::after {
   50% { transform: scale(1.4); opacity: 1; }
 }
 
-.petal-progress {
-  margin: 0;
-  font-family: var(--font-royal);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* Rose Centerpiece */
-.rose-stage {
-  position: relative;
+/* 3D Card Stage */
+.card-viewport {
   flex: 1;
   display: grid;
   place-items: center;
-  min-height: 0;
+  perspective: 1600px;
+  padding: 0.5rem 0;
 }
 
-.rose-halo {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(156, 12, 30, 0.28) 0%, transparent 70%);
-  pointer-events: none;
-  transition: transform 0.8s ease, opacity 0.8s ease;
-}
-
-.rose-halo.full {
-  transform: scale(1.35);
-  background: radial-gradient(circle, rgba(184, 20, 39, 0.4) 0%, transparent 72%);
-}
-
-.interactive-rose {
-  width: min(74vw, 290px);
-  max-height: 46dvh;
-  height: auto;
-  overflow: visible;
-  animation: roseSway 6s ease-in-out infinite;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.interactive-rose.full-bloom {
-  transform: scale(1.06);
-}
-
-@keyframes roseSway {
-  0%, 100% { transform: rotate(-1.2deg) translateY(0px); }
-  50% { transform: rotate(1.4deg) translateY(-5px); }
-}
-
-/* Individual Touchable Petals */
-.petal {
+.physical-card {
+  position: relative;
+  width: 100%;
+  height: 435px;
+  max-height: 65dvh;
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-4deg);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
-.petal:focus {
-  outline: none;
+@keyframes cardEntrance {
+  0% { opacity: 0; transform: translateY(26px) rotateX(12deg) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) rotateX(4deg) rotateY(-4deg) scale(1); }
 }
 
-.petal .dew {
-  animation: dewGlint 2.4s ease-in-out infinite;
+.physical-card.is-open {
+  transform: rotateY(180deg) rotateX(0deg) scale(1.02);
 }
 
-@keyframes dewGlint {
-  0%, 100% { opacity: 0.45; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.25); }
-}
-
-.petal.touched .dew {
-  opacity: 0 !important;
-  animation: none;
-}
-
-.petal.touched[data-petal="0"] { transform: rotate(-10deg) translate(-6px, 4px); }
-.petal.touched[data-petal="1"] { transform: rotate(10deg) translate(6px, 4px); }
-.petal.touched[data-petal="2"] { transform: rotate(-8deg) translate(-5px, -2px); }
-.petal.touched[data-petal="3"] { transform: rotate(8deg) translate(5px, -2px); }
-.petal.touched[data-petal="4"] { transform: rotate(-6deg) translate(-3px, -4px); }
-.petal.touched[data-petal="5"] { transform: rotate(6deg) translate(3px, -4px); }
-.petal.touched[data-petal="6"] { transform: scale(1.06) translateY(3px); }
-.petal.touched[data-petal="7"] { transform: scale(1.09); }
-
-.petal.active-petal path {
-  stroke: rgba(230, 194, 128, 0.72);
-  stroke-width: 1.5;
-}
-
-/* Unboxed Floating Poetic Whisper */
-.whisper-area {
-  text-align: center;
-  padding: 0.5rem 0.25rem 0.25rem;
-  min-height: 155px;
+/* Darker Rose-Petals Textured Cardstock Faces */
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  backface-visibility: hidden;
+  padding: 2rem 1.6rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
+  text-align: center;
+  transform-style: preserve-3d;
+  overflow: visible;
+  background-color: #0b0406;
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(12, 4, 6, 0.84) 32%, rgba(7, 2, 4, 0.94) 100%),
+    url("assets/petals-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    0 14px 0 #070203,
+    0 36px 88px rgba(0, 0, 0, 0.96),
+    inset 0 0 42px rgba(0, 0, 0, 0.85);
 }
 
-.whisper-area.fade-swap {
-  animation: whisperIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.card-back {
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(16, 5, 8, 0.86) 35%, rgba(8, 2, 4, 0.95) 100%),
+    url("assets/petals-bg.jpg");
+  transform: rotateY(180deg);
 }
 
-@keyframes whisperIn {
+/* 3D Elevated Botanical Twigs Along Card Edges */
+.edge-twig {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  opacity: 0.95;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.88));
+}
+
+.twig-tl { top: -8px; left: -8px; transform: translateZ(26px) rotateX(6deg); }
+.twig-br { bottom: -8px; right: -8px; transform: translateZ(26px) rotate(180deg) rotateX(6deg); }
+.twig-tr { top: -8px; right: -8px; transform: translateZ(26px) scaleX(-1) rotateX(6deg); }
+.twig-bl { bottom: -8px; left: -8px; transform: translateZ(26px) scaleY(-1) rotateX(6deg); }
+
+/* Front Face Typography */
+.front-kicker {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-royal);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.front-name {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(3.6rem, 13vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+
+.front-sub {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.touch-pill {
+  display: inline-block;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background: #240c12;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7);
+  font-family: var(--font-royal);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Gold Rule */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 52%;
+  margin: 0.85rem 0;
+}
+
+.gold-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.gold-rule i {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+
+/* Back / Inside Typography */
+.inside-chapter {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-royal);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.inside-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 6.5vw, 2.2rem);
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.inside-body {
+  margin: 0 0 1.25rem;
+  max-width: 31ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.52;
+  color: #e8d5d9;
+}
+
+.inside-sign {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 1.95rem;
+  color: var(--crimson);
+}
+
+.inside-hint {
+  margin: 1rem 0 0;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(176, 147, 153, 0.68);
+}
+
+/* Unique 3D Orbit-Swing Note Transition + Staggered Text */
+.physical-card.orbit-swing {
+  animation: orbitSwing 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes orbitSwing {
+  0% { transform: rotateY(180deg) rotateZ(0deg) scale(1.02); }
+  42% { transform: rotateY(198deg) rotateZ(-3.5deg) scale(0.95); }
+  100% { transform: rotateY(180deg) rotateZ(0deg) scale(1.02); }
+}
+
+.card-back.text-stagger .inside-chapter,
+.card-back.text-stagger .inside-title,
+.card-back.text-stagger .inside-body,
+.card-back.text-stagger .inside-sign {
+  animation: riseText 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.card-back.text-stagger .inside-title { animation-delay: 0.06s; }
+.card-back.text-stagger .inside-body { animation-delay: 0.12s; }
+.card-back.text-stagger .inside-sign { animation-delay: 0.18s; }
+
+@keyframes riseText {
   0% { opacity: 0; transform: translateY(10px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
-.whisper-tag {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-royal);
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
+/* Bottom Close Button */
+.bottom-bar {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
 }
 
-.whisper-title {
-  margin: 0 0 0.45rem;
-  font-family: var(--font-script);
-  font-size: clamp(2.1rem, 8.5vw, 2.75rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--ivory);
-}
-
-.whisper-body {
-  margin: 0;
-  max-width: 34ch;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.1rem, 4.4vw, 1.3rem);
-  line-height: 1.48;
-  color: #e5cfd3;
-}
-
-.replay-btn {
-  margin-top: 1rem;
+.close-btn {
   min-height: 44px;
   padding: 0.55rem 1.4rem;
   border-radius: 999px;
-  border: 1px solid rgba(184, 147, 92, 0.45);
-  background: #120609;
+  border: none;
+  background: #14080b;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
   color: var(--gold);
   font-family: var(--font-royal);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.replay-btn:active {
-  transform: scale(0.95);
-}
-
-/* Detached Micro-Petal Burst on Touch */
+/* Touch Petal Burst */
 .burst-petal {
   position: fixed;
   pointer-events: none;
   z-index: 20;
-  width: 9px;
-  height: 13px;
+  width: 10px;
+  height: 14px;
   border-radius: 80% 0 80% 0;
-  animation: petalFloatAway 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: petalBurst 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes petalFloatAway {
+@keyframes petalBurst {
   0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0.75); }
-  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.15); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .interactive-rose,
-  .petal .dew,
+  .physical-card,
   .crest-dot {
     animation: none !important;
+    transition: none !important;
   }
 }

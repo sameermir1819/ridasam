@@ -1,53 +1,43 @@
 /* =========================================================
-   Touch-a-Petal Dark-Red Rose — For Rida
+   Solid Textured Dark Card — 3D Flip & Orbit-Swing — For Rida
    ========================================================= */
 
-const PETAL_MESSAGES = [
+const PAGES = [
   {
-    tag: "Petal I · First Glance",
-    title: "My Eyes Find You",
-    body: "Even in a room full of a thousand people, Rida, my eyes will always look for you first."
+    chapter: "Note I · V",
+    title: "Dearest Rida",
+    body: "Even in a room full of a thousand people, Rida, my eyes will always look for you first.",
+    sign: "Always yours ♥"
   },
   {
-    tag: "Petal II · Your Presence",
-    title: "My Quiet Peace",
-    body: "You turn ordinary evenings into calm, and you make our house feel like home just by being in it."
+    chapter: "Note II · V",
+    title: "Your Quiet Magic",
+    body: "You turn ordinary evenings into peace, and you make our house feel like home just by being in it.",
+    sign: "Only you ♥"
   },
   {
-    tag: "Petal III · Your Laugh",
-    title: "My Favorite Sound",
-    body: "Hearing you laugh without holding back is still the sweetest sound in this entire world."
+    chapter: "Note III · V",
+    title: "Every Little Laugh",
+    body: "Hearing you laugh without holding back is still my favorite sound in this entire world, Rida.",
+    sign: "My heart ♥"
   },
   {
-    tag: "Petal IV · Tired Days",
-    title: "Never Alone",
-    body: "Whenever life feels heavy, lean on me—you never have to carry anything alone while I am beside you."
+    chapter: "Note IV · V",
+    title: "On Tired Days",
+    body: "Whenever life feels heavy, lean on me—you never have to carry anything alone while I am beside you.",
+    sign: "Right here ♥"
   },
   {
-    tag: "Petal V · Little Details",
-    title: "Still Admiring You",
-    body: "No matter how much time passes, Rida, I still catch myself admiring you like it's the very first day."
-  },
-  {
-    tag: "Petal VI · Your Heart",
-    title: "So Deeply Cherished",
-    body: "Your kindness, your patience, and the gentle way you love make me grateful every single morning."
-  },
-  {
-    tag: "Petal VII · Every Tomorrow",
-    title: "Always Chosen",
-    body: "In every lifetime and every story, choosing you as my wife will always be my proudest blessing."
-  },
-  {
-    tag: "Petal VIII · Heart of the Rose",
-    title: "All For You, Rida",
-    body: "You are not just someone I love—you are my favorite part of every single day."
+    chapter: "Note V · V",
+    title: "My Promise",
+    body: "In every lifetime and every story, choosing you as my wife will always be my proudest blessing.",
+    sign: "Forever yours, Rida ♥"
   }
 ];
 
-/* ---------- Drifting Crimson & Gold Dust ---------- */
-(function initDust() {
-  const canvas = document.getElementById("dust-canvas");
+/* ---------- Drifting Dark-Red Rose Petals ---------- */
+(function initPetals() {
+  const canvas = document.getElementById("petals-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -56,16 +46,24 @@ const PETAL_MESSAGES = [
   let w = (canvas.width = window.innerWidth);
   let h = (canvas.height = window.innerHeight);
 
-  const count = reduced ? 8 : 28;
-  const palette = ["156, 12, 30", "110, 6, 18", "196, 160, 104"];
-  const specks = Array.from({ length: count }, (_, i) => ({
+  const count = reduced ? 8 : w < 640 ? 20 : 28;
+  const colors = [
+    "rgba(156, 12, 30, 0.52)",
+    "rgba(110, 6, 18, 0.62)",
+    "rgba(184, 20, 39, 0.4)"
+  ];
+
+  const items = Array.from({ length: count }, (_, i) => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: 1.1 + Math.random() * 1.9,
-    vy: -0.22 - Math.random() * 0.45,
-    vx: (Math.random() - 0.5) * 0.22,
-    alpha: 0.25 + Math.random() * 0.55,
-    color: palette[i % palette.length]
+    rx: 5 + Math.random() * 5,
+    ry: 2.8 + Math.random() * 2.5,
+    vy: 0.4 + Math.random() * 0.65,
+    vx: (Math.random() - 0.5) * 0.25,
+    angle: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 0.02,
+    sway: Math.random() * Math.PI * 2,
+    color: colors[i % colors.length]
   }));
 
   window.addEventListener(
@@ -79,126 +77,155 @@ const PETAL_MESSAGES = [
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < specks.length; i++) {
-      const s = specks[i];
+    for (let i = 0; i < items.length; i++) {
+      const p = items[i];
       if (!reduced) {
-        s.y += s.vy;
-        s.x += s.vx;
-        if (s.y < -10) {
-          s.y = h + 10;
-          s.x = Math.random() * w;
+        p.y += p.vy;
+        p.sway += 0.018;
+        p.x += p.vx + Math.sin(p.sway) * 0.3;
+        p.angle += p.spin;
+        if (p.y > h + 16) {
+          p.y = -16;
+          p.x = Math.random() * w;
         }
       }
-      ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
     }
     if (!reduced) requestAnimationFrame(draw);
   }
   draw();
 })();
 
-/* ---------- Touch-a-Petal Controller ---------- */
-const roseEl = document.getElementById("interactive-rose");
-const haloEl = document.getElementById("rose-halo");
-const petals = document.querySelectorAll(".petal");
-const progressEl = document.getElementById("petal-progress");
-const whisperArea = document.querySelector(".whisper-area");
-const whisperTag = document.getElementById("whisper-tag");
-const whisperTitle = document.getElementById("whisper-title");
-const whisperBody = document.getElementById("whisper-body");
-const replayBtn = document.getElementById("replay-btn");
+/* ---------- 3D Flip & Orbit-Swing Controller ---------- */
+const card = document.getElementById("physical-card");
+const cardBack = document.querySelector(".card-back");
+const chapterEl = document.getElementById("inside-chapter");
+const titleEl = document.getElementById("inside-title");
+const bodyEl = document.getElementById("inside-body");
+const signEl = document.getElementById("inside-sign");
+const closeBtn = document.getElementById("close-card-btn");
 
-const touchedSet = new Set();
+let isOpen = false;
+let pageIdx = 0;
 
 function spawnPetalBurst(x, y) {
-  const colors = ["#9c0c1e", "#c41429", "#6e0612", "#c4a068"];
-  for (let i = 0; i < 9; i++) {
+  const colors = ["#9c0c1e", "#b81427", "#6e0612", "#c9a66b"];
+  for (let i = 0; i < 11; i++) {
     const p = document.createElement("span");
     p.className = "burst-petal";
-    const angle = (i / 9) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
-    const dist = 32 + Math.random() * 52;
+    const angle = (i / 11) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+    const dist = 38 + Math.random() * 58;
     p.style.left = `${x}px`;
     p.style.top = `${y}px`;
     p.style.background = colors[i % colors.length];
     p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-    p.style.setProperty("--ty", `${Math.sin(angle) * dist - 14}px`);
-    p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 240)}deg`);
+    p.style.setProperty("--ty", `${Math.sin(angle) * dist - 16}px`);
+    p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 260)}deg`);
     document.body.appendChild(p);
-    setTimeout(() => p.remove(), 1000);
+    setTimeout(() => p.remove(), 950);
   }
 }
 
-function showWhisper(tag, title, body) {
-  if (whisperTag) whisperTag.textContent = tag;
-  if (whisperTitle) whisperTitle.textContent = title;
-  if (whisperBody) whisperBody.textContent = body;
-  if (whisperArea) {
-    whisperArea.classList.remove("fade-swap");
-    void whisperArea.offsetWidth;
-    whisperArea.classList.add("fade-swap");
+function renderPage(idx, animateSwing = true) {
+  const p = PAGES[idx];
+  if (chapterEl) chapterEl.textContent = p.chapter;
+  if (titleEl) titleEl.textContent = p.title;
+  if (bodyEl) bodyEl.textContent = p.body;
+  if (signEl) signEl.textContent = p.sign;
+  if (animateSwing && card) {
+    card.classList.remove("orbit-swing");
+    void card.offsetWidth;
+    card.classList.add("orbit-swing");
+  }
+  if (animateSwing && cardBack) {
+    cardBack.classList.remove("text-stagger");
+    void cardBack.offsetWidth;
+    cardBack.classList.add("text-stagger");
   }
 }
 
-function handlePetalTouch(petalEl, clientX, clientY) {
-  const idx = Number(petalEl.dataset.petal);
-  const msg = PETAL_MESSAGES[idx];
-  if (!msg) return;
-
-  touchedSet.add(idx);
-  petalEl.classList.add("touched");
-
-  petals.forEach((p) => p.classList.remove("active-petal"));
-  petalEl.classList.add("active-petal");
-
-  const rect = petalEl.getBoundingClientRect();
-  const cx = clientX || rect.left + rect.width / 2;
-  const cy = clientY || rect.top + rect.height / 2;
-  spawnPetalBurst(cx, cy);
-
-  if (progressEl) {
-    progressEl.textContent = `${touchedSet.size} / ${PETAL_MESSAGES.length} Petals`;
-  }
-
-  if (touchedSet.size === PETAL_MESSAGES.length) {
-    if (roseEl) roseEl.classList.add("full-bloom");
-    if (haloEl) haloEl.classList.add("full");
-    if (replayBtn) replayBtn.classList.remove("hidden");
-    showWhisper(
-      "Full Bloom · All 8 Petals",
-      "Forever Yours, Rida ♥",
-      `${msg.body} Every petal has bloomed—just like my love for you.`
-    );
-  } else {
-    showWhisper(msg.tag, msg.title, msg.body);
-  }
+function openCard(x, y) {
+  if (!card) return;
+  isOpen = true;
+  card.style.transform = "";
+  card.classList.add("is-open");
+  if (closeBtn) closeBtn.classList.remove("hidden");
+  spawnPetalBurst(x, y);
 }
 
-petals.forEach((petal) => {
-  petal.addEventListener("pointerup", (e) => {
-    handlePetalTouch(petal, e.clientX, e.clientY);
+function closeCard() {
+  if (!card) return;
+  isOpen = false;
+  card.style.transform = "";
+  card.classList.remove("is-open", "orbit-swing");
+  if (closeBtn) closeBtn.classList.add("hidden");
+  pageIdx = 0;
+  setTimeout(() => renderPage(0, false), 500);
+}
+
+if (card) {
+  let startX = 0;
+
+  card.addEventListener("pointerdown", (e) => {
+    startX = e.clientX;
   });
-  petal.addEventListener("keydown", (e) => {
+
+  card.addEventListener("pointermove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const baseY = isOpen ? 180 : 0;
+    card.style.transform = `rotateY(${baseY + x * 10}deg) rotateX(${-y * 8}deg)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+
+  card.addEventListener("pointerup", (e) => {
+    const rect = card.getBoundingClientRect();
+    const cx = e.clientX || rect.left + rect.width / 2;
+    const cy = e.clientY || rect.top + rect.height / 2;
+    card.style.transform = "";
+
+    if (!isOpen) {
+      openCard(cx, cy);
+      return;
+    }
+
+    const dx = e.clientX - startX;
+    const relX = (e.clientX - rect.left) / rect.width;
+    spawnPetalBurst(cx, cy);
+
+    if (dx > 40 || relX < 0.25) {
+      pageIdx = (pageIdx - 1 + PAGES.length) % PAGES.length;
+    } else {
+      pageIdx = (pageIdx + 1) % PAGES.length;
+    }
+    renderPage(pageIdx, true);
+  });
+
+  card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      handlePetalTouch(petal, 0, 0);
+      if (!isOpen) {
+        const rect = card.getBoundingClientRect();
+        openCard(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      } else {
+        pageIdx = (pageIdx + 1) % PAGES.length;
+        renderPage(pageIdx, true);
+      }
     }
   });
-});
+}
 
-if (replayBtn) {
-  replayBtn.addEventListener("click", () => {
-    touchedSet.clear();
-    petals.forEach((p) => p.classList.remove("touched", "active-petal"));
-    if (roseEl) roseEl.classList.remove("full-bloom");
-    if (haloEl) haloEl.classList.remove("full");
-    replayBtn.classList.add("hidden");
-    if (progressEl) progressEl.textContent = `0 / ${PETAL_MESSAGES.length} Petals`;
-    showWhisper(
-      "Touch any petal",
-      "Dearest Rida",
-      "Every petal on this dark-red rose holds something I want you to feel today."
-    );
-  });
+if (closeBtn) {
+  closeBtn.addEventListener("click", closeCard);
 }
