@@ -1,110 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>For Rida ♥</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- Real Dark-Red Rose Petals Background -->
-  <div class="petals-backdrop" aria-hidden="true"></div>
-
-  <!-- Subtle Falling Dark-Red Petals -->
-  <canvas id="petals-canvas" aria-hidden="true"></canvas>
-
-  <main class="stage">
-    <!-- Top Dedication -->
-    <header class="top-bar">
-      <div class="crest">
-        <span class="crest-dot" aria-hidden="true"></span>
-        <span>For My Wife · Rida</span>
-      </div>
-    </header>
-
-    <!-- Solid Textured Card with 3D Flip & Botanical Twigs -->
-    <section class="card-viewport" aria-label="Textured love card for Rida">
-      <div id="physical-card" class="physical-card" tabindex="0" role="button" aria-label="Touch to flip open love card">
-        <!-- Front Face -->
-        <div class="card-face card-front">
-          <!-- 3D Spiral Dark-Red Stem: Top-Left Edge -->
-          <svg class="edge-twig twig-tl" viewBox="0 0 130 130" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="redStem" x1="8" y1="115" x2="115" y2="10" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#3a0309" />
-                <stop offset="50%" stop-color="#8f0c1d" />
-                <stop offset="100%" stop-color="#c8162b" />
-              </linearGradient>
-            </defs>
-            <path d="M12 118 C6 88, 34 84, 26 64 C18 44, 48 48, 44 28 C40 12, 74 22, 98 12" stroke="url(#redStem)" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M26 64 C12 58, 12 42, 24 44 C30 46, 28 56, 26 64Z" fill="#6e0612" />
-            <path d="M44 28 C50 14, 66 12, 68 24 C60 30, 50 30, 44 28Z" fill="#9c0c1e" />
-            <path d="M74 18 C82 6, 98 8, 96 20 C88 24, 80 22, 74 18Z" fill="#7a0715" />
-            <circle cx="102" cy="12" r="4.5" fill="#b81427" />
-            <circle cx="103" cy="11" r="1.5" fill="#d1ad72" opacity="0.85" />
-          </svg>
-
-          <!-- 3D Spiral Dark-Red Stem: Bottom-Right Edge -->
-          <svg class="edge-twig twig-br" viewBox="0 0 130 130" fill="none" aria-hidden="true">
-            <path d="M12 118 C6 88, 34 84, 26 64 C18 44, 48 48, 44 28 C40 12, 74 22, 98 12" stroke="url(#redStem)" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M26 64 C12 58, 12 42, 24 44 C30 46, 28 56, 26 64Z" fill="#6e0612" />
-            <path d="M44 28 C50 14, 66 12, 68 24 C60 30, 50 30, 44 28Z" fill="#9c0c1e" />
-            <path d="M74 18 C82 6, 98 8, 96 20 C88 24, 80 22, 74 18Z" fill="#7a0715" />
-            <circle cx="102" cy="12" r="4.5" fill="#b81427" />
-            <circle cx="103" cy="11" r="1.5" fill="#d1ad72" opacity="0.85" />
-          </svg>
-
-          <p class="front-kicker">A Keepsake Note</p>
-          <h1 class="front-name">Rida</h1>
-          <div class="gold-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-          <p class="front-sub">Solidly yours, in every season</p>
-          <span class="touch-pill">Touch to Unveil</span>
-        </div>
-
-        <!-- Back / Inside Face (Revealed After 3D Flip) -->
-        <div class="card-face card-back">
-          <!-- 3D Spiral Dark-Red Stem: Top-Right Edge -->
-          <svg class="edge-twig twig-tr" viewBox="0 0 130 130" fill="none" aria-hidden="true">
-            <path d="M12 118 C6 88, 34 84, 26 64 C18 44, 48 48, 44 28 C40 12, 74 22, 98 12" stroke="url(#redStem)" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M26 64 C12 58, 12 42, 24 44 C30 46, 28 56, 26 64Z" fill="#6e0612" />
-            <path d="M44 28 C50 14, 66 12, 68 24 C60 30, 50 30, 44 28Z" fill="#9c0c1e" />
-            <circle cx="102" cy="12" r="4.5" fill="#b81427" />
-          </svg>
-
-          <!-- 3D Spiral Dark-Red Stem: Bottom-Left Edge -->
-          <svg class="edge-twig twig-bl" viewBox="0 0 130 130" fill="none" aria-hidden="true">
-            <path d="M12 118 C6 88, 34 84, 26 64 C18 44, 48 48, 44 28 C40 12, 74 22, 98 12" stroke="url(#redStem)" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M26 64 C12 58, 12 42, 24 44 C30 46, 28 56, 26 64Z" fill="#6e0612" />
-            <path d="M44 28 C50 14, 66 12, 68 24 C60 30, 50 30, 44 28Z" fill="#9c0c1e" />
-            <circle cx="102" cy="12" r="4.5" fill="#b81427" />
-          </svg>
-
-          <p id="inside-chapter" class="inside-chapter">Note I · V</p>
-          <h2 id="inside-title" class="inside-title">Dearest Rida</h2>
-          <div class="gold-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-          <p id="inside-body" class="inside-body">
-            Even in a room full of a thousand people, Rida, my eyes will always look for you first.
-          </p>
-          <p id="inside-sign" class="inside-sign">Always yours ♥</p>
-          <p class="inside-hint">Touch card for next note</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Flip-Back Button -->
-    <footer class="bottom-bar">
-      <button id="close-card-btn" class="close-btn hidden" type="button">
-        Flip to Front
-      </button>
-    </footer>
-  </main>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RIDA — Forever &amp; Always</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#080607] text-[#F4DDB0] antialiased selection:bg-[#A10D25]/40 selection:text-[#F4DDB0]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
