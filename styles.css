@@ -1,0 +1,291 @@
+:root {
+  --bg-black: #050405;
+  --crimson: #b81427;
+  --crimson-deep: #6e0612;
+  --gold: #c4a068;
+  --ivory: #f2e8ea;
+  --muted: #a6888d;
+
+  --font-royal: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #170408 0%, var(--bg-black) 68%);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle Matte Velvet Grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hidden {
+  display: none !important;
+}
+
+#dust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(0.9rem, env(safe-area-inset-top))
+    1.25rem
+    max(1.3rem, env(safe-area-inset-bottom));
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: #0e0507;
+  border: 1px solid rgba(184, 20, 39, 0.35);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.crest-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+.petal-progress {
+  margin: 0;
+  font-family: var(--font-royal);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Rose Centerpiece */
+.rose-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.rose-halo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(156, 12, 30, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.rose-halo.full {
+  transform: scale(1.35);
+  background: radial-gradient(circle, rgba(184, 20, 39, 0.4) 0%, transparent 72%);
+}
+
+.interactive-rose {
+  width: min(74vw, 290px);
+  max-height: 46dvh;
+  height: auto;
+  overflow: visible;
+  animation: roseSway 6s ease-in-out infinite;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-rose.full-bloom {
+  transform: scale(1.06);
+}
+
+@keyframes roseSway {
+  0%, 100% { transform: rotate(-1.2deg) translateY(0px); }
+  50% { transform: rotate(1.4deg) translateY(-5px); }
+}
+
+/* Individual Touchable Petals */
+.petal {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.petal:focus {
+  outline: none;
+}
+
+.petal .dew {
+  animation: dewGlint 2.4s ease-in-out infinite;
+}
+
+@keyframes dewGlint {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.petal.touched .dew {
+  opacity: 0 !important;
+  animation: none;
+}
+
+.petal.touched[data-petal="0"] { transform: rotate(-10deg) translate(-6px, 4px); }
+.petal.touched[data-petal="1"] { transform: rotate(10deg) translate(6px, 4px); }
+.petal.touched[data-petal="2"] { transform: rotate(-8deg) translate(-5px, -2px); }
+.petal.touched[data-petal="3"] { transform: rotate(8deg) translate(5px, -2px); }
+.petal.touched[data-petal="4"] { transform: rotate(-6deg) translate(-3px, -4px); }
+.petal.touched[data-petal="5"] { transform: rotate(6deg) translate(3px, -4px); }
+.petal.touched[data-petal="6"] { transform: scale(1.06) translateY(3px); }
+.petal.touched[data-petal="7"] { transform: scale(1.09); }
+
+.petal.active-petal path {
+  stroke: rgba(230, 194, 128, 0.72);
+  stroke-width: 1.5;
+}
+
+/* Unboxed Floating Poetic Whisper */
+.whisper-area {
+  text-align: center;
+  padding: 0.5rem 0.25rem 0.25rem;
+  min-height: 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.whisper-area.fade-swap {
+  animation: whisperIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes whisperIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.whisper-tag {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-royal);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.whisper-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 8.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.whisper-body {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 4.4vw, 1.3rem);
+  line-height: 1.48;
+  color: #e5cfd3;
+}
+
+.replay-btn {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 147, 92, 0.45);
+  background: #120609;
+  color: var(--gold);
+  font-family: var(--font-royal);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.replay-btn:active {
+  transform: scale(0.95);
+}
+
+/* Detached Micro-Petal Burst on Touch */
+.burst-petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  width: 9px;
+  height: 13px;
+  border-radius: 80% 0 80% 0;
+  animation: petalFloatAway 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes petalFloatAway {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0.75); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-rose,
+  .petal .dew,
+  .crest-dot {
+    animation: none !important;
+  }
+}

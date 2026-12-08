@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Rida ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Drifting Crimson & Gold Dust -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- Top Dedication & Petal Counter -->
+    <header class="top-bar">
+      <div class="crest">
+        <span class="crest-dot" aria-hidden="true"></span>
+        <span>For My Wife · Rida</span>
+      </div>
+      <p id="petal-progress" class="petal-progress">0 / 8 Petals</p>
+    </header>
+
+    <!-- Centerpiece: Interactive Multi-Layered Dark-Red Rose -->
+    <section class="rose-stage" aria-label="Interactive dark red rose for Rida">
+      <div id="rose-halo" class="rose-halo" aria-hidden="true"></div>
+
+      <svg
+        id="interactive-rose"
+        class="interactive-rose"
+        viewBox="0 0 320 360"
+        fill="none"
+        role="img"
+        aria-label="Dark red rose with touchable petals"
+      >
+        <defs>
+          <radialGradient id="petalDark" cx="0.4" cy="0.3" r="0.75">
+            <stop offset="0%" stop-color="#9c0c1e" />
+            <stop offset="65%" stop-color="#5c0510" />
+            <stop offset="100%" stop-color="#2e0207" />
+          </radialGradient>
+          <radialGradient id="petalMid" cx="0.45" cy="0.3" r="0.7">
+            <stop offset="0%" stop-color="#c41429" />
+            <stop offset="60%" stop-color="#7a0715" />
+            <stop offset="100%" stop-color="#3d030a" />
+          </radialGradient>
+          <radialGradient id="petalBright" cx="0.5" cy="0.3" r="0.65">
+            <stop offset="0%" stop-color="#d91e34" />
+            <stop offset="65%" stop-color="#8f0a1a" />
+            <stop offset="100%" stop-color="#4a030c" />
+          </radialGradient>
+          <radialGradient id="petalCore" cx="0.5" cy="0.4" r="0.6">
+            <stop offset="0%" stop-color="#b81427" />
+            <stop offset="100%" stop-color="#380208" />
+          </radialGradient>
+        </defs>
+
+        <!-- Stem & Leaves -->
+        <g class="rose-stem">
+          <path d="M160 220 C160 265, 156 305, 160 350" stroke="#182b1e" stroke-width="6" stroke-linecap="round" />
+          <path d="M159 275 C126 266, 112 246, 122 238 C134 240, 148 256, 159 275Z" fill="#16291c" />
+          <path d="M161 296 C194 285, 208 265, 198 257 C186 259, 172 276, 161 296Z" fill="#132418" />
+        </g>
+
+        <!-- Back Sepals -->
+        <path d="M160 224 C122 222, 92 198, 86 176 C112 184, 138 200, 160 224Z" fill="#1d3324" />
+        <path d="M160 224 C198 222, 228 198, 234 176 C208 184, 182 200, 160 224Z" fill="#16291c" />
+
+        <!-- 8 Interactive Touchable Petals -->
+        <!-- Petal 0: Lower Left Outer -->
+        <g class="petal" data-petal="0" tabindex="0" role="button" aria-label="Touch petal 1">
+          <path d="M156 214 C96 226, 46 184, 58 134 C82 132, 124 162, 156 214Z" fill="url(#petalDark)" stroke="#b8935c" stroke-opacity="0.22" stroke-width="1" />
+          <circle class="dew" cx="84" cy="156" r="2.2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 1: Lower Right Outer -->
+        <g class="petal" data-petal="1" tabindex="0" role="button" aria-label="Touch petal 2">
+          <path d="M164 214 C224 226, 274 184, 262 134 C238 132, 196 162, 164 214Z" fill="url(#petalDark)" stroke="#b8935c" stroke-opacity="0.22" stroke-width="1" />
+          <circle class="dew" cx="236" cy="156" r="2.2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 2: Mid Left -->
+        <g class="petal" data-petal="2" tabindex="0" role="button" aria-label="Touch petal 3">
+          <path d="M152 206 C86 196, 58 130, 92 86 C122 98, 142 146, 152 206Z" fill="url(#petalMid)" stroke="#b8935c" stroke-opacity="0.25" stroke-width="1" />
+          <circle class="dew" cx="98" cy="122" r="2.2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 3: Mid Right -->
+        <g class="petal" data-petal="3" tabindex="0" role="button" aria-label="Touch petal 4">
+          <path d="M168 206 C234 196, 262 130, 228 86 C198 98, 178 146, 168 206Z" fill="url(#petalMid)" stroke="#b8935c" stroke-opacity="0.25" stroke-width="1" />
+          <circle class="dew" cx="222" cy="122" r="2.2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 4: Upper Left Crown -->
+        <g class="petal" data-petal="4" tabindex="0" role="button" aria-label="Touch petal 5">
+          <path d="M154 194 C106 168, 98 98, 134 62 C156 80, 160 138, 154 194Z" fill="url(#petalBright)" stroke="#b8935c" stroke-opacity="0.28" stroke-width="1" />
+          <circle class="dew" cx="128" cy="100" r="2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 5: Upper Right Crown -->
+        <g class="petal" data-petal="5" tabindex="0" role="button" aria-label="Touch petal 6">
+          <path d="M166 194 C214 168, 222 98, 186 62 C164 80, 160 138, 166 194Z" fill="url(#petalBright)" stroke="#b8935c" stroke-opacity="0.28" stroke-width="1" />
+          <circle class="dew" cx="192" cy="100" r="2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 6: Front Embrace -->
+        <g class="petal" data-petal="6" tabindex="0" role="button" aria-label="Touch petal 7">
+          <path d="M114 176 C116 122, 204 122, 206 176 C206 212, 114 212, 114 176Z" fill="url(#petalMid)" stroke="#b8935c" stroke-opacity="0.3" stroke-width="1" />
+          <circle class="dew" cx="160" cy="150" r="2.2" fill="#d8b989" />
+        </g>
+
+        <!-- Petal 7: Velvet Heart Core -->
+        <g class="petal" data-petal="7" tabindex="0" role="button" aria-label="Touch rose heart">
+          <path d="M134 146 C132 106, 188 106, 186 146 C185 168, 135 168, 134 146Z" fill="url(#petalCore)" stroke="#b8935c" stroke-opacity="0.35" stroke-width="1" />
+          <path d="M148 134 C148 120, 172 120, 172 134 C172 144, 148 144, 148 134Z" fill="#52040d" />
+          <circle class="dew" cx="160" cy="128" r="2" fill="#e6c280" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- Floating Poetic Whisper (Unboxed, No Boring Cards!) -->
+    <section class="whisper-area" aria-live="polite">
+      <p id="whisper-tag" class="whisper-tag">Touch any petal</p>
+      <h1 id="whisper-title" class="whisper-title">Dearest Rida</h1>
+      <p id="whisper-body" class="whisper-body">
+        Every petal on this dark-red rose holds something I want you to feel today.
+      </p>
+      <button id="replay-btn" class="replay-btn hidden" type="button">
+        Bloom Rose Again
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
